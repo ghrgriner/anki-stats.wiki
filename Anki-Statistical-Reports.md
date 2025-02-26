@@ -17,7 +17,10 @@ application reports, with the expectation that this will be
 an easier starting point for users who wish to create similar
 reports than the Svelte and Rust code.
 
-## Data Sources
+## Anki Statistical Reports
+The table below lists the statistical reports generated in
+Anki when the `Stats` button is clicked in the window
+where the deck is selected.
 
 | Title | Population | Comments |
 |:------ | :--------- | :------- |
