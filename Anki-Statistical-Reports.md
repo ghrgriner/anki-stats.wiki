@@ -95,20 +95,20 @@ where the deck is selected.
 | Title | Population | Comments |
 |:------ | :--------- | :------- |
 | Today | Reviews | Omits `Manual` and `Rescheduled` reviews. | 
-| Future Due | Cards | Omits all `CardType::New` and `CardQueue::Suspended` cards. Buried cards (`CardQueue::SchedBuried` or `CardQueue::UserBuried`) due on the current day are also omitted. [a] |
+| Future Due | Cards | Omits all `CardType::New` and `CardQueue::Suspended` cards. Buried cards (`CardQueue::SchedBuried` or `CardQueue::UserBuried`) due on the current day are also omitted. |
 | Calendar | Reviews | Omits `Manual` and `Rescheduled` reviews. |  
 | Reviews | Reviews | Same population as 'Calendar' figure |
 | Card Counts | Cards | If 'excluding inactive' is checked, suspended and buried cards are omitted (`CardQueue::Suspended` or `CardQueue::SchedBuried` or `CardQueue::UserBuried`)|
 | Review Intervals | Cards | Limit to `CardType::Review` or `CardType::Relearn` | 
-| Card Stability | Cards | Stability is rounded to the nearest integer in the back-end before binning. [b] |
+| Card Stability | Cards | Stability is rounded to the nearest integer in the back-end before binning. [a] |
 | Ease (non-FSRS decks) | Cards | |
 | Difficulty (FSRS decks) | Cards | Limit to `CardType::Review` or `CardType::Relearn` | 
 | Retrievability | Cards | TBD, complicated |
-| Hours | Reviews | Omits `Filtered`, `Manual`, and `Rescheduled` reviews. |
+| Hours | Reviews | Omits `Filtered`, `Manual`, and `Rescheduled` reviews. The hour is calculated as the time of the review (stored as epoch time, the number of seconds since 1/1/1970 in UTC) plus the current time zone offset (allowing for daylight savings time). [b] |
 | Answer Buttons | Reviews | Omits `Manual` and `Rescheduled` reviews. `Learning`, `Relearning`, and `Filtered` reviews are all counted in the `Learning` bucket, while `Review` reviews (i.e., reviews of cards of type `Review`) are counted in the `Young` or `Mature` bucket based on whether `review.last_interval < 21`.
 | Added | Cards | No cards excluded | 
 | True Retention | Reviews | `button_chosen > 0` (not rescheduled) and (not `Filtered` or `review.ease_factor != 0`) and (`Review` or `last_interval <= -86400` or `last_interval >= 1` |
 
-[a] Previously, new cards were also excluded using `queue`, so that it was sufficient to exclude when `queue <= 0`. 
+[a] This is unusual. For other histograms in the report, the variable is binned without rounding.
 
-[b] This is unusual. For other histograms in the report, the variable is binned without rounding.
+[b] In particular, note that the time zone or time zone offset is not stored for each review. If a user always reviews between 6 and 7 in the morning local time and then moves to a time zone 5 hours earlier, the reviews will appear in the 1:00 - 2:00 am bin of the historgram. A similar issue will occur if the local time zone offset changes due to daylight savings time.
