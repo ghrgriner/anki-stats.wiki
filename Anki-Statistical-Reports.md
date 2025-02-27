@@ -23,6 +23,68 @@ User information and (sometimes) technical information is also
 available in the [Anki Manual](https://docs.ankiweb.net/).
 
 ## Cards 
+Cards have several fields that track the state. The information stored in the 
+`type` and `queue` attributes is sometimes redundant. Separate fields exist
+so that `type` always stores which of the four learning states the card
+is in, while `queue` will change if a card is buried or suspended. When
+the card is unburied or unsuspended, then `queue` is reset based on
+the value of `type`.
+### Type
+```
+// code excerpt from Anki repository
+pub enum CardType {
+    New = 0,
+    Learn = 1,
+    Review = 2,
+    Relearn = 3,
+}
+```
+### Queue
+```
+// code excerpt from Anki repository
+pub enum CardQueue {
+    /// due is the order cards are shown in
+    New = 0,
+    /// due is a unix timestamp
+    Learn = 1,
+    /// due is days since creation date
+    Review = 2,
+    DayLearn = 3,
+    /// due is a unix timestamp.
+    /// preview cards only placed here when failed.
+    PreviewRepeat = 4,
+    /// cards are not due in these states
+    Suspended = -1,
+    SchedBuried = -2,
+    UserBuried = -3,
+}
+```
+## Review Log
+### Review Kind
+In general, the review kind aligns with the `type` of the card
+at the time of the review. However, cards with `CardType::New` will have
+`Learning` as the review type for their first review. In addition, there
+are review types `Filtered`, `Manual`, and `Rescheduled` with the meanings
+described in the comments below.
+
+```
+// code excerpt from Anki repository, our comments start with two '//'
+// while repository comments start with '///'
+pub enum RevlogReviewKind {
+    Learning = 0,
+    Review = 1,
+    Relearning = 2,
+    /// Old Anki versions called this "Cram" or "Early". It's assigned when
+    /// reviewing cards before they're due, or when rescheduling is
+    /// disabled.
+    Filtered = 3,
+    // e.g., by selecting 'Set Due Date' for a card
+    Manual = 4,
+    // Set after selecting 'Reschedule cards on change' in the FSRS options
+    // for a deck
+    Rescheduled = 5,
+} 
+```
 
 # Anki Statistical Reports
 
@@ -33,20 +95,20 @@ where the deck is selected.
 | Title | Population | Comments |
 |:------ | :--------- | :------- |
 | Today | Reviews | Omits `Manual` and `Rescheduled` reviews. | 
-| Future Due | Cards | Omits new cards (type=0), suspended cards (queue = -1), and buried cards due today (queue = -2 or -3) [a] |
+| Future Due | Cards | Omits all `CardType::New` and `CardQueue::Suspended` cards. Buried cards (`CardQueue::SchedBuried` or `CardQueue::UserBuried`) due on the current day are also omitted. [a] |
 | Calendar | Reviews | Omits `Manual` and `Rescheduled` reviews. |  
 | Reviews | Reviews | Same population as 'Calendar' figure |
-| Card Counts | Cards | If 'excluding inactive' is checked, cards omitted when queue is -1, -2, or -3 (suspended, buried by the scheduler, or buried by the user) |
-| Review Intervals | Cards | Type = `Review` or `Relearn` | 
+| Card Counts | Cards | If 'excluding inactive' is checked, suspended and buried cards are omitted (`CardQueue::Suspended` or `CardQueue::SchedBuried` or `CardQueue::UserBuried`)|
+| Review Intervals | Cards | Limit to `CardType::Review` or `CardType::Relearn` | 
 | Card Stability | Cards | Stability is rounded to the nearest integer in the back-end before binning. [b] |
 | Ease (non-FSRS decks) | Cards | |
-| Difficulty (FSRS decks) | Cards | Type = `Review` or `Relearn` | 
+| Difficulty (FSRS decks) | Cards | Limit to `CardType::Review` or `CardType::Relearn` | 
 | Retrievability | Cards | TBD, complicated |
-| Hours | Reviews | Omits `Filtered`, `Manual`, and `Rescheduled` reviews. Not yet reproduced |
+| Hours | Reviews | Omits `Filtered`, `Manual`, and `Rescheduled` reviews. |
 | Answer Buttons | Reviews | Omits `Manual` and `Rescheduled` reviews. `Learning`, `Relearning`, and `Filtered` reviews are all counted in the `Learning` bucket, while `Review` reviews (i.e., reviews of cards of type `Review`) are counted in the `Young` or `Mature` bucket based on whether `review.last_interval < 21`.
-| Added | Cards | No exclusions | 
+| Added | Cards | No cards excluded | 
 | True Retention | Reviews | `button_chosen > 0` (not rescheduled) and (not `Filtered` or `review.ease_factor != 0`) and (`Review` or `last_interval <= -86400` or `last_interval >= 1` |
 
-[a] Previously, new cards were also excluded using `queue`, so that it was sufficient to exclude when `queue <= 0`. It's not clear to me why it was necessary to change the exclusion to use `type`.
+[a] Previously, new cards were also excluded using `queue`, so that it was sufficient to exclude when `queue <= 0`. 
 
 [b] This is unusual. For other histograms in the report, the variable is binned without rounding.
