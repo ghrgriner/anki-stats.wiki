@@ -97,14 +97,14 @@ where the deck is selected.
 | Today | Reviews | Omits `Manual` and `Rescheduled` reviews. | 
 | Future Due | Cards | Omits all `CardType::New` and `CardQueue::Suspended` cards. Buried cards (`CardQueue::SchedBuried` or `CardQueue::UserBuried`) due on or before the current day are also omitted. |
 | Calendar | Reviews | Omits `Manual` and `Rescheduled` reviews. |  
-| Reviews | Reviews | Same population as 'Calendar' figure |
+| Reviews | Reviews | Omits `Manual` and `Rescheduled` reviews. |
 | Card Counts | Cards | If 'excluding inactive' is checked, suspended and buried cards are omitted (`CardQueue::Suspended` or `CardQueue::SchedBuried` or `CardQueue::UserBuried`)|
 | Review Intervals | Cards | Limit to `CardType::Review` or `CardType::Relearn` | 
 | Card Stability | Cards | Stability is rounded to the nearest integer in the back-end before binning. [a] |
 | Ease (non-FSRS decks) | Cards | |
 | Difficulty (FSRS decks) | Cards | Limit to `CardType::Review` or `CardType::Relearn` | 
 | Retrievability | Cards | TBD, complicated |
-| Hours | Reviews | Omits `Filtered`, `Manual`, and `Rescheduled` reviews. The hour is calculated as the time of the review (stored as epoch time, the number of seconds since 1/1/1970 in UTC) plus the current time zone offset (allowing for daylight savings time). [b] |
+| Hourly Breakdown | Reviews | Omits `Filtered`, `Manual`, and `Rescheduled` reviews. The hour is calculated as the time of the review (stored as epoch time, the number of seconds since 1/1/1970 in UTC) plus the current time zone offset (allowing for daylight savings time). [b] |
 | Answer Buttons | Reviews | Omits `Manual` and `Rescheduled` reviews. `Learning`, `Relearning`, and `Filtered` reviews are all counted in the `Learning` bucket, while `Review` reviews (i.e., reviews of cards of type `Review`) are counted in the `Young` or `Mature` bucket based on whether `review.last_interval < 21`.
 | Added | Cards | No cards excluded | 
 | True Retention | Reviews | `button_chosen > 0` (not rescheduled) and (not `Filtered` or `review.ease_factor != 0`) and (`Review` or `last_interval <= -86400` or `last_interval >= 1` |
@@ -112,3 +112,25 @@ where the deck is selected.
 [a] This is unusual. For other histograms in the report, the variable is binned without rounding.
 
 [b] In particular, note that the time zone or time zone offset is not stored for each review. If a user always reviews between 6 and 7 in the morning local time and then moves to a time zone 5 hours earlier, the reviews will appear in the 1:00 - 2:00 am bin of the historgram. A similar issue will occur if the local time zone offset changes due to daylight savings time.
+
+## Filtering By Last 12 Months or All History
+
+There is a radio button at the top of the statistics window where users can switch between 
+viewing data from the last 12 months and all history. This option only affects figures /
+charts where the analysis population is 'Reviews'.
+
+## Rollover Hour and Filtering Review History
+
+When calculating the past or (scheduled) future day of a review or 
+filtering review history, the rollover hour is used if it was set in the application 
+(i.e., by setting the `Next day starts at` option to something other than
+`0 hours past midnight` in the `Tools > Preferences > Review` menu). For example,
+when filtering the 'Hourly Breakdown' or 'Answer Buttons' chart by amount of
+review history (1 month, 3 months, 1 year), the day and hour of the next review day is
+calculated and reviews that occurred 30, 90, or 365 days before this are ignored. (Here a day is
+defined as 86400 seconds.) Other charts that filter past or future expected
+reviews by time period behave similarly, although the exact cut-offs used for the
+time periods sometimes vary by chart. In particular, the 'Reviews' chart cuts off the
+'3 months' and '1 year' charts at 89 days and 364 days before the next review day, respectively,
+while the 'Added' chart cuts off the '1 month' chart at 31 days prior, and the 
+'Future Due' chart cuts off the '3 month' chart at 89 days after the current day.
