@@ -59,7 +59,29 @@ pub enum CardQueue {
     UserBuried = -3,
 }
 ```
+
 ## Review Log
+
+Information about reviews that were performed are stored in the
+`revlog` table. This also contains information about reviews that
+were rescheduled.
+
+### Terminology
+
+If a review was rescheduled manually, it's possible
+the user actually reviewed the material on the card before deciding
+to reschedule it. It's also possible the user set the due date in
+the browser without looking at the card contents. For reviews
+rescheduled when FSRS parameters were initialized or changed, the
+user would not have seen the card at all during the rescheduling.
+Nevertheless, for brevity, we refer to all entries in the `revlog`
+table as 'reviews' rather than 'review log entries'
+in this documentation. This should not cause confusion, since the
+charts that analyze data in the `revlog` table always exclude
+these `Manual` and `Rescheduled` reviews either explicitly using
+the 'review kind' variable described below, or implicitly by
+limiting to reviews where the answer button was pressed.
+
 ### Review Kind
 In general, the review kind aligns with the `type` of the card
 at the time of the review. However, cards with `CardType::New` will have
