@@ -95,7 +95,7 @@ where the deck is selected.
 | Title | Population | Comments |
 |:------ | :--------- | :------- |
 | Today | Reviews | Omits `Manual` and `Rescheduled` reviews. | 
-| Future Due | Cards | Omits all `CardType::New` and `CardQueue::Suspended` cards. Buried cards (`CardQueue::SchedBuried` or `CardQueue::UserBuried`) due on the current day are also omitted. |
+| Future Due | Cards | Omits all `CardType::New` and `CardQueue::Suspended` cards. Buried cards (`CardQueue::SchedBuried` or `CardQueue::UserBuried`) due on or before the current day are also omitted. |
 | Calendar | Reviews | Omits `Manual` and `Rescheduled` reviews. |  
 | Reviews | Reviews | Same population as 'Calendar' figure |
 | Card Counts | Cards | If 'excluding inactive' is checked, suspended and buried cards are omitted (`CardQueue::Suspended` or `CardQueue::SchedBuried` or `CardQueue::UserBuried`)|
