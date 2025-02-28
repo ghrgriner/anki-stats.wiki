@@ -132,5 +132,6 @@ defined as 86400 seconds.) Other charts that filter past or future expected
 reviews by time period behave similarly, although the exact cut-offs used for the
 time periods sometimes vary by chart. In particular, the 'Reviews' chart cuts off the
 '3 months' and '1 year' charts at 89 days and 364 days before the next review day, respectively,
-while the 'Added' chart cuts off the '1 month' chart at 31 days prior, and the 
-'Future Due' chart cuts off the '3 month' chart at 89 days after the current day.
+while the 'Added' chart cuts off the '1 month' chart at 31 days prior to the start
+of the next review day, and the 'Future Due' chart cuts off the '3 month' chart at 89 days
+after the current day.
