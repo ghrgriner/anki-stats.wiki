@@ -108,6 +108,25 @@ pub enum RevlogReviewKind {
 } 
 ```
 
+## Database Field Names and Rust Variable Names
+
+Listed below are the database field names in the `revlog` table 
+and the corresponding Rust field names in the `RevlogEntry` structure.
+Refer to the documentation linked above for additional details on the
+database fields.
+
+| Database Field Name | Rust Data Type | Rust Field Name (members of `RevlogEntry`) |
+| :--   | :--------------- | :--  |
+| `id`  | `RevlogId (i64)` | `id` | 
+| `cid` | `CardId (i64)`   | `cid` |
+| `usn` | `Usn (i32)`      | `usn` |
+| `ease` | `u8`            | `button_chosen` |
+| `ivl` | `i32`            | `interval` |
+| `lastIvl` | `u32`        | `last_interval` |
+| `factor` | `u32`         | `ease_factor` |
+| `time` | `u32`           | `taken_millis` |
+| `type` | `enum`          | `review_kind` |
+
 # Anki Statistical Reports
 
 The table below lists the statistical reports generated in
@@ -133,7 +152,7 @@ where the deck is selected.
 
 [a] This is unusual. For other histograms in the report, the variable is binned without rounding.
 
-[b] In particular, note that the time zone or time zone offset is not stored for each review. If a user always reviews between 6 and 7 in the morning local time and then moves to a time zone 5 hours earlier, the reviews will appear in the 1:00 - 2:00 am bin of the historgram. A similar issue will occur if the local time zone offset changes due to daylight savings time.
+[b] In particular, note that the time zone or time zone offset is not stored for each review. If a user always reviews between 6 and 7 in the morning local time and then moves to a time zone 5 hours earlier, the reviews will appear in the 1:00 - 2:00 am bin of the histogram. A similar issue will occur if the local time zone offset changes due to daylight savings time.
 
 ## Filtering By Last 12 Months or All History
 
