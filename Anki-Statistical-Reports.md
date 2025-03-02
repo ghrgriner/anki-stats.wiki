@@ -148,7 +148,7 @@ where the deck is selected.
 | Hourly Breakdown | Reviews | Omits `Filtered`, `Manual`, and `Rescheduled` reviews. The hour is calculated as the time of the review (stored as epoch time, the number of seconds since 1/1/1970 in UTC) plus the current time zone offset (allowing for daylight savings time). [b] |
 | Answer Buttons | Reviews | Omits `Manual` and `Rescheduled` reviews. `Learning`, `Relearning`, and `Filtered` reviews are all counted in the `Learning` bucket, while `Review` reviews (i.e., reviews of cards of type `Review`) are counted in the `Young` or `Mature` bucket based on whether `review.last_interval < 21`.
 | Added | Cards | No cards excluded | 
-| True Retention | Reviews | `button_chosen > 0` (not rescheduled) and (not `Filtered` or `review.ease_factor != 0`) and (`Review` or `last_interval <= -86400` or `last_interval >= 1` |
+| True Retention | Reviews | `button_chosen > 0` (not rescheduled) and (not `Filtered` or `review.ease_factor != 0`) and (`Review` or `last_interval <= -86400` or `last_interval >= 1`) |
 
 [a] This is unusual. For other histograms in the report, the variable is binned without rounding.
 
