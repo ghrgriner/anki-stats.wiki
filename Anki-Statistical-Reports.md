@@ -144,7 +144,7 @@ where the deck is selected.
 | Card Stability | Cards | Stability is rounded to the nearest integer in the back-end before binning. [a] |
 | Ease (non-FSRS decks) | Cards | |
 | Difficulty (FSRS decks) | Cards | Limit to `CardType::Review` or `CardType::Relearn` | 
-| Retrievability | Cards | TBD, complicated |
+| Retrievability | Cards | Limited to cards where the memory state is populated (difficulty and stability), so this should be the same population as used for the 'Difficulty' chart. As of Anki v25.02, there also seems to be a bug where the retrievability presented in the browser and in the 'Stats' window are slightly different, presumably using slightly different functions to calculate the `days_elapsed` that is passed to the function that calculates retrievability in the two scenarios. |
 | Hourly Breakdown | Reviews | Omits `Filtered`, `Manual`, and `Rescheduled` reviews. The hour is calculated as the time of the review (stored as epoch time, the number of seconds since 1/1/1970 in UTC) plus the current time zone offset (allowing for daylight savings time). [b] |
 | Answer Buttons | Reviews | Omits `Manual` and `Rescheduled` reviews. `Learning`, `Relearning`, and `Filtered` reviews are all counted in the `Learning` bucket, while `Review` reviews (i.e., reviews of cards of type `Review`) are counted in the `Young` or `Mature` bucket based on whether `review.last_interval < 21`.
 | Added | Cards | No cards excluded | 
