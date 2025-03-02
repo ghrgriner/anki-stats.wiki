@@ -4,7 +4,8 @@
 
 The data for an Anki collection is stored in a sqllite database.
 
-Relatively complete documentation of the Anki schema is available 
+Relatively complete documentation of the Anki schema (subject
+to the caveats listed below) is available 
 elsewhere on the web at:
 
 - https://github.com/ankidroid/Anki-Android/wiki/Database-Structure
@@ -13,14 +14,24 @@ which was based on the work of Shawn A Williams at:
 
 - https://gist.github.com/sartak/3921255
 
-We will not duplicate the above documentation here.
+We will not duplicate the above documentation here. 
 However, note the above documentation is not up-to-date.
-For example, the page above states that `cards.data` is unused,
-but this field is now a string in JSON format containing information
-about the FSRS scheduler.
+Furthermore, we have not investigated whether AnkiDroid and the 
+Anki desktop application use identical database schemas and our
+comments in this document are based on the desktop application.
 
-User information and (sometimes) technical information is also
+Lastly, note user information and (sometimes) technical information is also
 available in the [Anki Manual](https://docs.ankiweb.net/).
+
+## Important Additions to Linked Database Documentation
+
+Of note, the following is not documented with the database schema above:
+- `cards.data` is no longer unused. This field is now a string in JSON
+format containing information about the FSRS scheduler.
+- `cards.due` is a sequence number from a sequence starting at -100000
+for cards moved into a filtered deck
+- `cards.queue` takes value `CardQueue::Review` for cards moved into
+a filtered deck when rescheduling in the original deck is not selected.
 
 ## Cards 
 Cards have several fields that track the state. The information stored in the 
@@ -39,6 +50,19 @@ pub enum CardType {
     Relearn = 3,
 }
 ```
+The table below indicates the relationship between `CardType` and the `is:` search term in the browser.
+
+| Browser Search Term | `CardType` selected |
+| :-----              | :------             |
+| `is:new`            | `CardType::New`     |
+| `is:learn`          | `CardType::Learn` or `CardType::Relearn` |
+| `is:review`         | `CardType::Review` or `CardType::Relearn` |
+
+Therefore:
+- `is:review -is:learn` selects only `CardType::Review`
+- `is:learn -is:review` selects only `CardType::Learn`
+- `is:review is:learn`  selects only `CardType::Relearn`
+
 ### Queue
 ```
 // code excerpt from Anki repository
