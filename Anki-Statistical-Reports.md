@@ -1,3 +1,5 @@
+This document is based on v25.02 of the Anki desktop application.
+
 # Relevant Data Structures
 
 ## Anki Database Structure 
