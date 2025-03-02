@@ -34,6 +34,7 @@ format containing information about the FSRS scheduler.
 for cards moved into a filtered deck
 - `cards.queue` takes value `CardQueue::Review` for cards moved into
 a filtered deck when rescheduling in the original deck is not selected.
+- `cards.ivl` is never negative for the v3 scheduler (TBD: more info?)
 
 ## Cards 
 Cards have several fields that track the state. The information stored in the 
