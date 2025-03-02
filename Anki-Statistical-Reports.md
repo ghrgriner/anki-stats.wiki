@@ -63,6 +63,13 @@ Therefore:
 - `is:learn -is:review` selects only `CardType::Learn`
 - `is:review is:learn`  selects only `CardType::Relearn`
 
+TBD: add brief description about progression through learning
+stages. In particular, `CardType::Learn` will always have
+0 lapses recorded, but `CardType::Review` can have lapses.
+The latter case would be for cards that lapsed and then 
+went into the re-learning phase and eventually graduated from
+re-learning.
+
 ### Queue
 ```
 // code excerpt from Anki repository
