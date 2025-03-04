@@ -111,13 +111,16 @@ Each card belongs to one of the following eight queues:
     set to either `Learn` or `DayLearn` depending on whether card is due in
     less than a day. (TBD: exact criteria used).
   - `due` is a unix timestamp.
-    - In fact, when restoring the queue from card type (e.g., when moving a 
-      card out of a filtered deck without rescheduling it, either because
+    - In fact, when restoring the queue from card type then cards of type
+      `Learn` have the queue set to `Learn` or `DayLearn` depending on whether
+      `card.due < 1_000_000_000` or not. Cards of `New` type are put back in the
+      `New` queue and `Review` type in the `Review` queue. Cards have their 
+      queue restored from type when:
+      - Moved out of a filtered deck without being rescheduled it, either because
       the deck was deleted or emptied before the card was reviewed or 
-      rescheduling was not requested, or un-burying or unsuspending a card),
-      then cards of type `Learn` have the queue set to `Learn` or `DayLearn`
-      depending on whether `card.due < 1_000_000_000` or not. Cards of `New` type
-      are put back in the `New` queue and `Review` type in the `Review` queue.
+      rescheduling was not requested.
+      - The card is unburied or unsuspended.
+ 
 - **Review**
   - `due` is days since creation date.
   - When answering and type is set to `Review`, queue is always set to `Review`.
