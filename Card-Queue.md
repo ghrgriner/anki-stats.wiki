@@ -36,3 +36,17 @@ Each card belongs to one of the following eight queues:
     they simply remain in their suspended state.
   - It looks like nothing prevents a buried card from switching state to 
     the other buried status if this is requested, but we have not tested this.
+
+```
+// code excerpt from Anki repository.
+pub enum CardQueue {
+    New = 0,
+    Learn = 1,
+    Review = 2,
+    DayLearn = 3,
+    PreviewRepeat = 4,
+    Suspended = -1,
+    SchedBuried = -2,
+    UserBuried = -3,
+}
+```
