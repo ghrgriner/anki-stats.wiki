@@ -161,8 +161,12 @@ pub enum RevlogReviewKind {
     /// Old Anki versions called this "Cram" or "Early". It's assigned when
     /// reviewing cards before they're due, or when rescheduling is
     /// disabled.
+    //  In particular, note that the above applies even if the card is in a
+    //  Filtered deck.
     Filtered = 3,
-    // e.g., by selecting 'Set Due Date' for a card
+    // e.g., by selecting 'Set Due Date' for a card. This is the entry made
+    // at the time the due date is set. Once the due date is reached and the
+    // review occurs another entry will be made in `revlog`.
     Manual = 4,
     // Set after selecting 'Reschedule cards on change' in the FSRS options
     // for a deck
