@@ -43,7 +43,11 @@ so that `type` always stores which of the four learning states the card
 is in, while `queue` will change if a card is buried or suspended. When
 the card is unburied or unsuspended, then `queue` is reset based on
 the value of `type`.
+
 ### Type
+Recall that a card can be one of four learning types. The valid types are
+listed in the `enum` below:
+
 ```
 // code excerpt from Anki repository
 pub enum CardType {
@@ -53,7 +57,36 @@ pub enum CardType {
     Relearn = 3,
 }
 ```
-The table below indicates the relationship between `CardType` and the `is:` search term in the browser.
+It is useful to briefly review how a card progresses through the 
+learning states. We describe the scheduling algorithm at a high level
+and do not dwell on how the interval between reviews is determined.
+
+Before a card is reviewed, it is `New`. After the first review, the
+type becomes `Learn` (even if the answer in the first review was
+incorrect). From this point, the card will never again be `New`. The
+card then proceeds through the learning steps. For example if the
+learning steps are `1m 10m`, then one minute after the first review,
+the card can be reviewed again. If it is answered correctly, then the
+card is eligible for review in ten minutes. If the card is answered
+incorrectly during either step, it returns to the first learning stage.
+If the card is answered correctly at the last stage, the type becomes
+`Review`. From this point, the card will never again be `Learn`. If
+a card is answered incorrectly at any time while it is `Review`, it
+becomes `Relearn`. This is called a 'lapse'. Once a sufficient number
+of answers are correctly obtained while `Relearn`, the card again
+graduates to `Review`. If the card again lapses, it returns to `Relearn`,
+and the process continues indefinitely.
+
+The caveat to the above description is that it is possible to review
+a card without changing the reschedule information. This can occur
+by selecting the appropriate option when creating a filtered deck
+manually or by selecting `Custom Study > Preview Cards` (which 
+creates a filtered decked with the do-not-reschedule flag automatically
+set). After such a review occurs, the type is not updated based on the
+review answer. The review is logged with review kind `Filtered` and `int = 0`.
+
+The table below indicates the relationship between `CardType` and the
+`is:` search term in the browser.
 
 | Browser Search Term | `CardType` selected |
 | :-----              | :------             |
@@ -65,13 +98,6 @@ Therefore:
 - `is:review -is:learn` selects only `CardType::Review`
 - `is:learn -is:review` selects only `CardType::Learn`
 - `is:review is:learn`  selects only `CardType::Relearn`
-
-TBD: add brief description about progression through learning
-stages. In particular, `CardType::Learn` will always have
-0 lapses recorded, but `CardType::Review` can have lapses.
-The latter case would be for cards that lapsed and then 
-went into the re-learning phase and eventually graduated from
-re-learning.
 
 ### Queue
 ```
