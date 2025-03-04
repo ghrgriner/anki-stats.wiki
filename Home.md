@@ -2,7 +2,7 @@ Welcome to the anki-statistics wiki!
 
 The recommended reading order is as follows:
 
-1. The [README](../README) of the repository
+1. The [README](../README.md) of the repository
 
 2. The [Anki Statistical Reports](Anki-Statistical-Reports) page, which has:
    - Links to documentation of the Anki database documentation and
