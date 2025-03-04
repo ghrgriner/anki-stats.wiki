@@ -12,9 +12,7 @@ elsewhere on the web at:
 
 - https://github.com/ankidroid/Anki-Android/wiki/Database-Structure
 
-which was based on the work of Shawn A Williams at:
-
-- https://gist.github.com/sartak/3921255
+which was based on the work of Shawn A Williams [here](https://gist.github.com/sartak/3921255).
 
 We will not duplicate the above documentation here. 
 However, note the above documentation is not up-to-date.
@@ -37,7 +35,8 @@ for `cards.position`?)
 a filtered deck when rescheduling in the original deck is not selected.
 - `cards.ivl` is never negative for the v3 scheduler (TBD: more info?)
 
-## Cards 
+## Cards
+
 Cards have several fields that track the state. The information stored in the 
 `type` and `queue` attributes is sometimes redundant. Separate fields exist
 so that `type` always stores which of the four learning states the card
@@ -46,9 +45,9 @@ the card is unburied or unsuspended, then `queue` is reset based on
 the value of `type`.
 
 ### Type
+
 Recall that a card can be one of four learning types. The valid types are
 listed in the `enum` below:
-
 ```
 // code excerpt from Anki repository
 pub enum CardType {
