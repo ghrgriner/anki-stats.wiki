@@ -1,3 +1,13 @@
+# Overview
+
+This page is intended as supplementary reading to the information
+provided in [Anki Statistical Reports](Anki-Statistical-Reports). We recommend
+reading the
+[Anki Statistical Reports](Anki-Statistical-Reports) page at least through the 'Card Type'
+section before reading this page.
+
+# Card Queue Details
+
 Each card belongs to one of the following eight queues:
 - **New**
   - `due` is the order cards are shown in.
