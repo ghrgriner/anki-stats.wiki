@@ -133,7 +133,7 @@ Each card belongs to one of the following eight queues:
 - **Suspended**, **SchedBuried**, **UserBuried**
   - Cards are not due when in any of the above queues. 
   - Buried cards can be suspended. If they are then unsuspended they will be
-    returned to their queue based on their type as described in L2b. They would
+    returned to their queue based on their type as described above. They would
     not be returned to the buried queue.
   - Suspended cards cannot be buried. If this is requested, there is no error,
     they simply remain in their suspended state.
@@ -141,8 +141,8 @@ Each card belongs to one of the following eight queues:
     the other buried status if this is requested, but we have not tested this.
 
 ```
-// code excerpt from Anki repository. Repository comments start with
-// three slashes and our comments with two.
+// code excerpt from Anki repository. Comments from the repository 
+// are integrated in the bulleted list above.
 pub enum CardQueue {
     New = 0,
     Learn = 1,
