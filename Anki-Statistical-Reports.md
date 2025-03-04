@@ -5,7 +5,6 @@ This document is based on v25.02 of the Anki desktop application.
 ## Anki Database Structure 
 
 The data for an Anki collection is stored in a sqllite database.
-
 Relatively complete documentation of the Anki database schema (subject
 to the caveats listed below) is available 
 elsewhere in the [ankidroid repository](https://github.com/ankidroid/Anki-Android/wiki/Database-Structure)
@@ -95,6 +94,15 @@ Therefore:
 - `is:review -is:learn` selects only `CardType::Review`
 - `is:learn -is:review` selects only `CardType::Learn`
 - `is:review is:learn`  selects only `CardType::Relearn`
+
+### Card State
+The Rust backend defines a structure called `CardState` that
+incorporates (in most cases) the `type` of the card as well as other
+information. Therefore, care should be used when referring to a card's 
+'state' to make it clear whether state is meant in a general or this
+specific sense. Understanding of the `CardState` is not needed when
+creating the statistical reports. However, additional detail for
+is provided on the [Card State](Card-State) page.
 
 ### Queue
 The queue variable is used when ordering the cards for study. Generally, cards
