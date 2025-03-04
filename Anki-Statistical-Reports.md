@@ -6,13 +6,10 @@ This document is based on v25.02 of the Anki desktop application.
 
 The data for an Anki collection is stored in a sqllite database.
 
-Relatively complete documentation of the Anki schema (subject
+Relatively complete documentation of the Anki database schema (subject
 to the caveats listed below) is available 
-elsewhere on the web at:
-
-- https://github.com/ankidroid/Anki-Android/wiki/Database-Structure
-
-which was based on the work of Shawn A Williams [here](https://gist.github.com/sartak/3921255).
+elsewhere in the [ankidroid repository](https://github.com/ankidroid/Anki-Android/wiki/Database-Structure)
+which was based on [the work](https://gist.github.com/sartak/3921255) of Shawn A. Williams.
 
 We will not duplicate the above documentation here. 
 However, note the above documentation is not up-to-date.
@@ -44,7 +41,7 @@ is in, while `queue` will change if a card is buried or suspended. When
 the card is unburied or unsuspended, then `queue` is reset based on
 the value of `type`.
 
-### Type
+### Card Type
 
 Recall that a card can be one of four learning types. The valid types are
 listed in the `enum` below:
