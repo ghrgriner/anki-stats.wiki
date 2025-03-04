@@ -100,43 +100,51 @@ Therefore:
 - `is:review is:learn`  selects only `CardType::Relearn`
 
 ### Queue
+Each card belongs to one of the following eight queues:
+- **New**
+  - `due` is the order cards are shown in.
+  - This only contains cards with type = `New`, but cards with this type could
+    end up in other queues for the reasons listed below.
+- **Learn**
+  - When answering and the type is set to `Learn` or `Relearn`, the queue is
+    set to either `Learn` or `DayLearn` depending on whether card is due in
+    less than a day. (TBD: exact criteria used).
+  - `due` is a unix timestamp.
+    - In fact, when restoring the queue from card type (e.g., when moving a 
+      card out of a filtered deck without rescheduling it, either because
+      the deck was deleted or emptied before the card was reviewed or 
+      rescheduling was not requested, or un-burying or unsuspending a card),
+      then cards of type `Learn` have the queue set to `Learn` or `DayLearn`
+      depending on whether `card.due < 1_000_000_000` or not. Cards of `New` type
+      are put back in the `New` queue and `Review` type in the `Review` queue.
+- **Review**
+  - `due` is days since creation date.
+  - When answering and type is set to `Review`, queue is always set to `Review`.
+  - A filtered deck with rescheduling disabled has all its cards put in `Review`.
+- **DayLearn**
+  - See comments for **Learn** above
+- **PreviewRepeat**
+  - `due` is a unix timestamp.
+  - Preview cards (cards in a filtered deck with rescheduling disabled) are only placed here when failed.
+- **Suspended**, **SchedBuried**, **UserBuried**
+  - Cards are not due when in any of the above queues. 
+  - Buried cards can be suspended. If they are then unsuspended they will be
+    returned to their queue based on their type as described in L2b. They would
+    not be returned to the buried queue.
+  - Suspended cards cannot be buried. If this is requested, there is no error,
+    they simply remain in their suspended state.
+  - It looks like nothing prevents a buried card from switching state to 
+    the other buried status if this is requested, but we have not tested this.
+
 ```
 // code excerpt from Anki repository. Repository comments start with
 // three slashes and our comments with two.
 pub enum CardQueue {
-    /// N1. due is the order cards are shown in
-    // N2. only contains cards with type = `New`, but cards with this type could
-    // end up in other queues for the reasons listed below.
     New = 0,
-    // L1. When answering and the type is set to `Learn` or `Relearn`, the queue is
-    // set to either `Learn` or `DayLearn` depending on whether card is due in
-    // less than a day. (TBD: exact criteria used).
-    /// L2a. due is a unix timestamp
-    // L2b. In fact, when restoring the queue from card type (e.g., when moving a 
-    // card out of a filtered deck without rescheduling it, either because
-    // the deck was deleted or emptied before the card was reviewed or 
-    // rescheduling was not requested, or un-burying or unsuspending a card),
-    // then cards of type `Learn` have the queue set to `Learn` or `DayLearn`
-    // depending on whether `card.due < 1_000_000_000` or not. Cards of `New` type
-    // are put back in the `New` queue and `Review` type in the `Review` queue.
     Learn = 1,
-    /// R1. due is days since creation date
-    // R2. When answering and type is set to `Review`, queue is always set to `Review`
-    // R3. A filtered deck with rescheduling disabled has all its cards put in `Review`  
     Review = 2,
-    // DL1. See comments for `Learn` above.
     DayLearn = 3,
-    /// PR1. due is a unix timestamp.
-    /// PR2. preview cards only placed here when failed.
     PreviewRepeat = 4,
-    /// cards are not due in these states
-    // SB1. Buried cards can be suspended. If they are then unsuspended they will be
-    // returned to their queue based on their type as described in L2b. They would
-    // not be returned to the buried queue.
-    // SB2. Suspended cards cannot be buried. If this is requested, there is no error,
-    // they simply remain in their suspended state.
-    // SB3. It looks like nothing prevents a buried card from switching state to 
-    // the other buried status if this is requested, but we have not tested this.
     Suspended = -1,
     SchedBuried = -2,
     UserBuried = -3,
