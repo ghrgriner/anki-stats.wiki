@@ -1,20 +1,24 @@
 Welcome to the anki-statistics wiki!
 
-# Overview
+The recommended reading order is as follows:
 
-Anki is flashcard software written in Python, Qt, Rust, Svelte,
-and other languages. The software supports add-ons where users can 
-include their own code or third-party code through a Python interface.
-Python is a language commonly used in the data science field, while
-Rust is less widely adopted.
+1. The [README](../README) of the repository
 
-The purpose of this repository and documentation is to: 
+2. The [Anki Statistical Reports](Anki-Statistical-Reports) page, which has:
+   - Links to documentation of the Anki database documentation and
+     corrections to that documentation
+   - A discussion of the `type` attribute of a card, which captures
+     the learning state the card is in (`New`, `Learn`, `Review`,
+     `Relearn`).
+   - Information on the `revlog` table, which stores data for
+     each card review.
+   - A table that lists each table/chart created in the `Stats`
+     window in Anki with the variables and criteria used to define
+     the analysis population for each.
 
-1. describe the statistics included in Anki in greater detail than
-that provided by the application (e.g., to describe the analysis
-population and methods used for each table), and 
-
-2. provide Python code that generates similar output as the 
-application reports, with the expectation that this will be 
-an easier starting point for users who wish to create similar
-reports than the Svelte and Rust code.
+For interested readers, additional information on the [queue](Card-Queue)
+of a card, as well as the [CardState](Card-State) structure are also
+provided on separate pages. These pages contain information that
+is more detailed and accurate than the database documentation that
+is often linked to. However, understanding of these structures is
+not necessary for the purpose of replicating the statistical reports.
