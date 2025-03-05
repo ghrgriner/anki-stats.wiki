@@ -127,6 +127,30 @@ pub enum CardQueue {
 }
 ```
 
+### Card (Deck) Preset
+
+Every non-filtered deck has an associated property called the `preset`.
+Recall that a deck can have subdecks. For example, there can be a 
+deck `Math` and a subdeck `Math::Algebra`. This defines a tree
+structure for all (non-filtered) decks, where `Math` is the parent
+of `Math::Algebra` and `Default` is the parent of `Math`.
+
+If the deck options for a deck or subdeck is never changed, then the
+preset is the preset of the parent. The "Default" preset will still
+exist even if the default deck is deleted (i.e., the deck named
+`Default` that is created when the collection is created). (TBD:
+Check previous sentence.)
+
+If a card is moved to a filtered deck, the non-filtered deck it was
+moved from is stored and called the 'original deck'. Cards can be 
+selected by the preset of their original deck in the browser using
+`preset:[some_preset_name]`.
+
+The relevance of this for our purposes is because when setting the
+FSRS parameters for a deck, there is a search box that defines 
+which cards will have their memory state reset, and the default
+for the search box is `preset:"preset_of_current_deck" -is:suspended`.
+
 ## Review Log
 
 Information about reviews that were performed are stored in the
@@ -221,9 +245,8 @@ where the deck is selected.
 | Added | Cards | No cards excluded | 
 | True Retention | Reviews | Population: `button_chosen > 0` (not rescheduled) and (not `RevlogReviewKind::Filtered` or `ease_factor != 0`) and (`RevlogReviewKind::Review` or `last_interval <= -86400` or `last_interval >= 1`). Note that here a 'Young' review is any review where `last_interval < 21` and 'Mature' reviews are the remaining. This is unlike the 'Reviews' and 'Answer Buttons' charts which only partition the `RevlogReviewKind::Review` reviews into 'Young' and 'Mature'.|
 
-[a] Once FSRS is enabled, a card will have its memory state set once the card is answered (no longer `New` type). If an existing deck
-    is converted to FSRS, the free-text box containing default text `preset:"preset_of_this_deck" -is:suspended` defines the
-    cards which have FSRS state assigned (except `New` type cards are always excluded).
+[a] Once FSRS is enabled, a card will have its memory state set once the card is answered (no longer `New` type). If an existing deck is converted to FSRS, the free-text box containing default text `preset:"preset_of_current_deck" -is:suspended` defines the
+cards which have their FSRS state assigned (except `New` type cards are always also excluded).
 
 [b] This is unusual. For other histograms in the report, the variable is binned without rounding.
 
