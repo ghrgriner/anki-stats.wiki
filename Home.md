@@ -16,9 +16,10 @@ The recommended reading order is as follows:
      window in Anki with the variables and criteria used to define
      the analysis population for each.
 
-For interested readers, additional information on the [queue](Card-Queue)
-of a card, as well as the [CardState](Card-State) structure are also
+For interested readers, additional information on the [type](Card-Type)
+or [queue](Card-Queue) of a card, as well as the [CardState](Card-State) structure are also
 provided on separate pages. These pages contain information that
 is more detailed and accurate than the database documentation that
-is often linked to. However, understanding of these structures is
-not necessary for the purpose of replicating the statistical reports.
+is often linked to. However, understanding of these structures at 
+this level of detail is not necessary for the purpose of replicating
+the statistical reports.
