@@ -44,10 +44,11 @@ review answer. The review is logged with review kind `Filtered` and `int = 0`.
 is applied to the card. The `queue`, `interval`, `ease_factor`, `original_position`,
 and `memory_state` are also reset, but the information in the review log
 is never reset. The review and lapse counters (`reps` and `lapses`) are 
-reset if the appropriate box was checked in the dialog box. Note that 
+reset if the appropriate box was checked in the dialog box.
+This reset is logged in the `revlog` table with review kind `Manual`.
+Note that 
 `position` is also reset, but we omit discussion unless we 
 add a section to this wiki explaining the meaning of `position` (TBD).
-This reset is logged in the `revlog` table with review kind `Manual`.
 
 The table below indicates the relationship between `CardType` and the
 `is:` search term in the browser.
