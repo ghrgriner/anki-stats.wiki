@@ -31,7 +31,8 @@ Each card belongs to one of the following eight queues:
 - **Review**
   - `due` is days since creation date.
   - When answering and type is set to `Review`, queue is always set to `Review`.
-  - A filtered deck with rescheduling disabled has all its cards put in `Review`.
+  - A filtered deck with rescheduling disabled has all its cards put in `Review`. (TBD:
+    it doesn't matter, but is `due` still days since creation in this case?)
 - **DayLearn**
   - See comments for **Learn** above
 - **PreviewRepeat**
