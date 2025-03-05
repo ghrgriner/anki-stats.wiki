@@ -213,17 +213,22 @@ where the deck is selected.
 | Card Counts | Cards | If 'excluding inactive' is checked, suspended and buried cards are omitted (`CardQueue::Suspended` or `CardQueue::SchedBuried` or `CardQueue::UserBuried`)|
 | Review Intervals | Cards | Limit to `CardType::Review` or `CardType::Relearn` | 
 | Card Ease (non-FSRS decks) | Cards | Analysis of `card.factor / 10`, where `factor` is the database field name and Python name. In Rust, this is called `card.ease_factor`. |
-| Card Stability (FSRS decks) | Cards | Limit to cards where `card.memory_state` is not null. This is an analysis of `card.memory_state.stability` (using Rust or Python name). In the database, this is stored in the `card.data` field with other FSRS information. Stability is rounded to the nearest integer in the back-end before binning. [a] |
-| Difficulty (FSRS decks) | Cards | Limit to cards where `card.memory_state` is not null. The code that extracts this also filters by (`CardType::Review` or `CardType::Relearn`), but this is redundant. This is an analysis of `card.memory_state.difficulty` (using Rust or Python name). In the database, this is stored in the `card.data` field with other FSRS information. | 
-| Retrievability (FSRS decks) | Cards | Limit to cards where the `card.memory_state` is not null. As of Anki v25.02, there also seems to be a bug where the retrievability presented in the browser and in the 'Stats' window are slightly different, presumably using slightly different functions to calculate the `days_elapsed` that is passed to the function that calculates retrievability in the two scenarios. |
-| Hourly Breakdown | Reviews | Omits `RevlogReviewKind::Filtered`, `RevlogReviewKind::Manual`, and `RevlogReviewKind::Rescheduled` reviews. The hour is calculated as the time of the review (stored as epoch time, the number of seconds since 1/1/1970 in UTC) plus the current time zone offset (allowing for daylight savings time). [b] |
+| Card Stability (FSRS decks) | Cards | Limit to cards where `card.memory_state` is not null. [a] This is an analysis of `card.memory_state.stability` (using Rust or Python name). In the database, this is stored in the `card.data` field with other FSRS information. Stability is rounded to the nearest integer in the back-end before binning. [b] |
+| Difficulty (FSRS decks) | Cards | Limit to cards where `card.memory_state` is not null. [a] The code that extracts this also filters by (`CardType::Review` or `CardType::Relearn`), but this is redundant. This is an analysis of `card.memory_state.difficulty` (using Rust or Python name). In the database, this is stored in the `card.data` field with other FSRS information. | 
+| Retrievability (FSRS decks) | Cards | Limit to cards where the `card.memory_state` is not null. [a] As of Anki v25.02, there also seems to be a bug where the retrievability presented in the browser and in the 'Stats' window are slightly different, presumably using slightly different functions to calculate the `days_elapsed` that is passed to the function that calculates retrievability in the two scenarios. |
+| Hourly Breakdown | Reviews | Omits `RevlogReviewKind::Filtered`, `RevlogReviewKind::Manual`, and `RevlogReviewKind::Rescheduled` reviews. The hour is calculated as the time of the review (stored as epoch time, the number of seconds since 1/1/1970 in UTC) plus the current time zone offset (allowing for daylight savings time). [c] |
 | Answer Buttons | Reviews | Omits `RevlogReviewKind::Manual` and `RevlogReviewKind::Rescheduled` reviews. `RevlogReviewKind::Learning`, `RevlogReviewKind::Relearning`, and `RevlogReviewKind::Filtered` reviews are all reported as 'Learning', while `RevlogReviewKind::Review` reviews are reported as 'Young' or 'Mature' based on whether `last_interval < 21`.
 | Added | Cards | No cards excluded | 
 | True Retention | Reviews | Population: `button_chosen > 0` (not rescheduled) and (not `RevlogReviewKind::Filtered` or `ease_factor != 0`) and (`RevlogReviewKind::Review` or `last_interval <= -86400` or `last_interval >= 1`). Note that here a 'Young' review is any review where `last_interval < 21` and 'Mature' reviews are the remaining. This is unlike the 'Reviews' and 'Answer Buttons' charts which only partition the `RevlogReviewKind::Review` reviews into 'Young' and 'Mature'.|
 
-[a] This is unusual. For other histograms in the report, the variable is binned without rounding.
+[a] Once FSRS is enabled, a card will have its memory state set once the card is answered (no longer `New` type). TBD: If an existing deck
+    is converted to FSRS, we suspect the free-text box containing default text `preset:"some_deck_name" -is:suspended` controls
+    which cards have FSRS state assigned. However, in the deck used for testing, we have some cards for testing, we have some cards of
+    `Review` type with no memory state assigned.
 
-[b] In particular, note that the time zone or time zone offset is not stored for each review. If a user always reviews between 6 and 7 in the morning local time and then moves to a time zone 5 hours earlier, the reviews will appear in the 1:00 - 2:00 am bin of the histogram. A similar issue will occur if the local time zone offset changes due to daylight savings time.
+[b] This is unusual. For other histograms in the report, the variable is binned without rounding.
+
+[c] In particular, note that the time zone or time zone offset is not stored for each review. If a user always reviews between 6 and 7 in the morning local time and then moves to a time zone 5 hours earlier, the reviews will appear in the 1:00 - 2:00 am bin of the histogram. A similar issue will occur if the local time zone offset changes due to daylight savings time.
 
 ## Filtering By Last 12 Months or All History
 
