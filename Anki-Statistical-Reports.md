@@ -11,7 +11,8 @@ elsewhere in the [ankidroid repository](https://github.com/ankidroid/Anki-Androi
 which was based on [the work](https://gist.github.com/sartak/3921255) of Shawn A. Williams.
 
 We will not duplicate the above documentation here. 
-However, note the above documentation is not up-to-date.
+However, note the above documentation is not up-to-date and we
+note several corrections and clarifications [here](Corrections-to-Linked-Database-Documentation).
 Furthermore, we have not investigated whether AnkiDroid and the 
 Anki desktop application use identical database schemas and our
 comments in this document are based on the desktop application.
