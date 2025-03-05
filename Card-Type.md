@@ -1,3 +1,14 @@
+A card can be one of four learning types. The valid types are
+listed in the `enum` below:
+```
+// code excerpt from Anki repository
+pub enum CardType {
+    New = 0,
+    Learn = 1,
+    Review = 2,
+    Relearn = 3,
+}
+```
 It is useful to briefly review how a card progresses through the 
 learning states. We describe the scheduling algorithm at a high level
 and do not dwell on how the interval between reviews is determined.
@@ -20,6 +31,7 @@ graduates to `Review`. If the card again lapses, it returns to `Relearn`,
 and the process continues indefinitely.
 
 Caveats to the above:
+
 1. The caveat to the above description is that it is possible to review
 a card without changing the reschedule information. This can occur
 by selecting the appropriate option when creating a filtered deck
