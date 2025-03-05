@@ -143,8 +143,8 @@ Check previous sentence.)
 
 If a card is moved to a filtered deck, the non-filtered deck it was
 moved from is stored and called the 'original deck'. Cards can be 
-selected by the preset of their original deck in the browser using
-`preset:[some_preset_name]`.
+selected by their preset or the preset of their original deck 
+(whichever is applicable) in the browser using `preset:[some_preset_name]`.
 
 The relevance of this for our purposes is because when setting the
 FSRS parameters for a deck, there is a search box that defines 
