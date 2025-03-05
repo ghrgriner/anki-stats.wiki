@@ -5,8 +5,7 @@ The recommended reading order is as follows:
 1. The [README](../) of the repository
 
 2. The [Anki Statistical Reports](Anki-Statistical-Reports) page, which has:
-   - Links to documentation of the Anki database documentation and
-     corrections to that documentation
+   - Links to documentation of the Anki database documentation
    - A discussion of the `type` attribute of a card, which captures
      the learning state the card is in (`New`, `Learn`, `Review`,
      `Relearn`).
@@ -22,4 +21,5 @@ provided on separate pages. These pages contain information that
 is more detailed and accurate than the database documentation that
 is often linked to. However, understanding of these structures at 
 this level of detail is not necessary for the purpose of replicating
-the statistical reports.
+the statistical reports. Finally, a list of clarifications / corrections
+to the linked database documentation is [here](Corrections-to-Database-Documentation)
