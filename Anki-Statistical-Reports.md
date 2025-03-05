@@ -42,7 +42,7 @@ the value of `type`.
 
 ### Card Type
 
-Recall that a card can be one of four learning types. The valid types are
+A card can be one of four learning types. The valid types are
 listed in the `enum` below:
 ```
 // code excerpt from Anki repository
