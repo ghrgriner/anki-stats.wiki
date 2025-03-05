@@ -30,9 +30,9 @@ of answers are correctly obtained while `Relearn`, the card again
 graduates to `Review`. If the card again lapses, it returns to `Relearn`,
 and the process continues indefinitely.
 
-Caveats to the above:
+There are two caveats to the above description:
 
-1. The caveat to the above description is that it is possible to review
+1. It is possible to review
 a card without changing the reschedule information. This can occur
 by selecting the appropriate option when creating a filtered deck
 manually or by selecting `Custom Study > Preview Cards` (which 
@@ -44,9 +44,10 @@ review answer. The review is logged with review kind `Filtered` and `int = 0`.
 is applied to the card. The `queue`, `interval`, `ease_factor`, `original_position`,
 and `memory_state` are also reset, but the information in the review log
 is never reset. The review and lapse counters (`reps` and `lapses`) are 
-reset if the appropriate box was checked in the dialog box. TBD:
-`position` is also reset, but we will omit discussion unless we 
-add a section to the wiki explaining the meaning of `position`.
+reset if the appropriate box was checked in the dialog box. Note that 
+`position` is also reset, but we omit discussion unless we 
+add a section to this wiki explaining the meaning of `position` (TBD).
+This reset is logged in the `revlog` table with review kind `Manual`.
 
 The table below indicates the relationship between `CardType` and the
 `is:` search term in the browser.
