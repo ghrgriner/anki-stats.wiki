@@ -246,7 +246,8 @@ where the deck is selected.
 | True Retention | Reviews | Population: `button_chosen > 0` (not rescheduled) and (not `RevlogReviewKind::Filtered` or `ease_factor != 0`) and (`RevlogReviewKind::Review` or `last_interval <= -86400` or `last_interval >= 1`). Note that here a 'Young' review is any review where `last_interval < 21` and 'Mature' reviews are the remaining. This is unlike the 'Reviews' and 'Answer Buttons' charts which only partition the `RevlogReviewKind::Review` reviews into 'Young' and 'Mature'.|
 
 [a] Once FSRS is enabled, a card will have its memory state set once the card is answered (no longer `New` type). If an existing deck is converted to FSRS, the free-text box containing default text `preset:"preset_of_current_deck" -is:suspended` defines the
-cards which have their FSRS state assigned (except `New` type cards are always also excluded).
+cards which have their FSRS state assigned, except `New` type cards are always also excluded and cards with all reviews
+prior to the date set in the `Advanced > Ignore cards last reviewed before` option are also excluded.
 
 [b] This is unusual. For other histograms in the report, the variable is binned without rounding.
 
