@@ -6,15 +6,15 @@ The recommended reading order is as follows:
 
 2. The [Anki Statistical Reports](Anki-Statistical-Reports) page, which has:
    - A link to and brief discussion of the Anki database documentation 
-     in the ankidroid repository.
+     in the ankidroid repository
    - A discussion of the `type` attribute of a card, which captures
      the learning state the card is in (`New`, `Learn`, `Review`,
-     `Relearn`).
+     `Relearn`)
    - Information on the `revlog` table, which stores data for
-     each card review.
+     each card review
    - A table that lists each table/chart created in the `Stats`
      window in Anki with the variables and criteria used to define
-     the analysis population for each.
+     the analysis population for each
 
 For interested readers, additional information on the [type](Card-Type)
 or [queue](Card-Queue) of a card, as well as the [CardState](Card-State) structure are also
