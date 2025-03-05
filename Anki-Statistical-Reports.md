@@ -19,18 +19,6 @@ comments in this document are based on the desktop application.
 Lastly, note user information and (sometimes) technical information is also
 available in the [Anki Manual](https://docs.ankiweb.net/).
 
-## Important Additions to Linked Database Documentation
-
-Of note, the following is not documented with the database schema above:
-- `cards.data` is no longer unused. This field is now a string in JSON
-format containing information about the FSRS scheduler.
-- `cards.due` is a sequence number from a sequence starting at -100000
-for cards moved into a filtered deck. (TBD: is this right, or is it
-for `cards.position`?)
-- `cards.queue` takes value `CardQueue::Review` for cards moved into
-a filtered deck when rescheduling in the original deck is not selected.
-- `cards.ivl` is never negative for the v3 scheduler (TBD: more info?)
-
 ## Cards
 
 Cards have several fields that track the state. The information stored in the 
