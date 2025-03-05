@@ -73,13 +73,22 @@ of answers are correctly obtained while `Relearn`, the card again
 graduates to `Review`. If the card again lapses, it returns to `Relearn`,
 and the process continues indefinitely.
 
-The caveat to the above description is that it is possible to review
+Caveats to the above:
+1. The caveat to the above description is that it is possible to review
 a card without changing the reschedule information. This can occur
 by selecting the appropriate option when creating a filtered deck
 manually or by selecting `Custom Study > Preview Cards` (which 
 creates a filtered decked with the do-not-reschedule flag automatically
 set). After such a review occurs, the type is not updated based on the
 review answer. The review is logged with review kind `Filtered` and `int = 0`.
+
+2. The card type will be reset to `New` when the `Reset card` operation
+is applied to the card. The `queue`, `interval`, `ease_factor`, `original_position`,
+and `memory_state` are also reset, but the information in the review log
+is never reset. The review and lapse counters (`reps` and `lapses`) are 
+reset if the appropriate box was checked in the dialog box. TBD:
+`position` is also reset, but we will omit discussion unless we 
+add a section to this document explaining the meaning of `position`.
 
 The table below indicates the relationship between `CardType` and the
 `is:` search term in the browser.
@@ -193,9 +202,11 @@ pub enum RevlogReviewKind {
     //  In particular, note that the above applies even if the card is in a
     //  Filtered deck.
     Filtered = 3,
-    // e.g., by selecting 'Set Due Date' for a card. This is the entry made
+    // By (1) selecting 'Set Due Date' for a card. This is the entry made
     // at the time the due date is set. Once the due date is reached and the
     // review occurs another entry will be made in `revlog`.
+    // Or by (2) selecting 'Reset card' for a card. In this case, `factor`
+    // in the database (= `ease_factor` in the Rust code) will be 0.
     Manual = 4,
     // Set after selecting 'Reschedule cards on change' in the FSRS options
     // for a deck
