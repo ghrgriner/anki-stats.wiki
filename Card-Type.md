@@ -46,7 +46,7 @@ and `memory_state` are also reset, but the information in the review log
 is never reset. The review and lapse counters (`reps` and `lapses`) are 
 reset if the appropriate box was checked in the dialog box. TBD:
 `position` is also reset, but we will omit discussion unless we 
-add a section to this document explaining the meaning of `position`.
+add a section to the wiki explaining the meaning of `position`.
 
 The table below indicates the relationship between `CardType` and the
 `is:` search term in the browser.
