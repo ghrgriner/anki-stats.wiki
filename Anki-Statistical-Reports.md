@@ -168,7 +168,7 @@ on the card is discussed on the [Card Type](Card-Type) page.
 If a card is deleted, all records for the card are deleted from
 `revlog` (as the `cards` record is also deleted).
 
-## Database Field Names and Rust Variable Names
+### Database Field Names and Rust Variable Names
 
 Listed below are the database field names in the `revlog` table 
 and the corresponding Rust field names in the `RevlogEntry` structure.
