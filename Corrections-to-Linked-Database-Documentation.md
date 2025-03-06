@@ -1,6 +1,6 @@
 Below are corrections or clarifications to the database documentation in the
 [ankidroid repository](https://github.com/ankidroid/Anki-Android/wiki/Database-Structure).
-These corrections are based on review of the Anki desktop application, and 
+These corrections are based on review of the Anki desktop application v25.02, and 
 it's unclear whether they also apply to AnkiDroid.
 
 The corrections / clarifications are:
