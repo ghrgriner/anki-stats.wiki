@@ -6,7 +6,12 @@ it's unclear whether they also apply to AnkiDroid.
 The corrections / clarifications are:
 
 - `cards.data` is no longer unused. This field is now a string in JSON
-format containing information about the FSRS scheduler.
+format containing information about the FSRS scheduler where the
+`'d'` item stores difficulty (to three decimal places), the `'s'` item
+stores stability (to three decimal places), and the `'dr'` item stores
+desired retention.  The FSRS retrievability is not stored in this field.
+It is calculated when needed using the difficulty, stability, and days
+elapsed since the review as input parameters.
 - `cards.due` is a sequence number from a sequence starting at -100000
 for cards moved into a filtered deck. (TBD: is this right, or is it
 for `cards.position`?)
