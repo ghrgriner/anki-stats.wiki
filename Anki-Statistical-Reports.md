@@ -190,8 +190,8 @@ database fields.
 # Anki Statistical Reports
 
 The table below lists the statistical reports generated in
-Anki when the `Stats` button is clicked in the window
-where the deck is selected.
+the Anki [statistics window](https://docs.ankiweb.net/stats.html#statistics)
+(obtained by clicking the `Stats` button in the main window).
 
 | Title | Population | Comments |
 |:------ | :--------- | :------- |
@@ -216,7 +216,7 @@ prior to the date set in the `Advanced > Ignore cards last reviewed before` opti
 
 [b] This is unusual. For other histograms in the report, the variable is binned without rounding.
 
-[c] As of Anki v25.02, there also seems to be a bug and/or design decision where the retrievability available in the Anki browser and `card.card_stats_data()` both differ from the retrievability used to make the chart in the `Stats` window. For this reason, the retrievability calculated using the program in this repository may not match the `Stats` window exactly. A brief discussion of the issue can be found on [Anki Forums](https://forums.ankiweb.net/t/bug-retrievability-in-browser-doesnt-match-retrievability-in-stats-histogram).
+[c] As of Anki v25.02, there also seems to be a bug and/or design decision where the retrievability available in the Anki browser and `card.card_stats_data()` both differ from the retrievability used to make the chart in the statistics window. For this reason, the retrievability calculated using the program in this repository may not match the statistics window exactly. A brief discussion of the issue can be found on [Anki Forums](https://forums.ankiweb.net/t/bug-retrievability-in-browser-doesnt-match-retrievability-in-stats-histogram).
 
 [d] In particular, note that the time zone or time zone offset is not stored for each review. If a user always reviews between 6 and 7 in the morning local time and then moves to a time zone 5 hours earlier, the reviews will appear in the 1:00 - 2:00 am bin of the histogram. A similar issue will occur if the local time zone offset changes due to daylight savings time.
 
