@@ -162,7 +162,8 @@ pub enum RevlogReviewKind {
 ### Impact of Resetting or Deleting a Card on the Review Log
 If a card is reset, existing records remain in the `revlog` table.
 As noted in the comments for the `struct` above, an entry will be 
-added to the table with `RevlogReviewKind::Manual`.
+added to the table with `RevlogReviewKind::Manual`. The impact
+on the card is discussed on the [Card Type](Card-Type) page.
 
 If a card is deleted, all records for the card are deleted from
 `revlog` (as the `cards` record is also deleted).
