@@ -41,7 +41,7 @@ value is in parentheses after the variant name. See the
 [Rust tutorial](https://doc.rust-lang.org/book/ch06-01-defining-an-enum.html)
 for details.
 
-```
+```rust
 pub enum CardState {
     Normal(NormalState),
     Filtered(FilteredState),
@@ -100,7 +100,7 @@ the scheduler) is stored in the `StateContext`. This is used
 with the `CardState` during state transitions to determine the
 next state.
 
-```
+```rust
 /// Info required during state transitions.
 pub(crate) struct StateContext<'a> {
     /// In range `0.0..1.0`. Used to pick the final interval from the fuzz
