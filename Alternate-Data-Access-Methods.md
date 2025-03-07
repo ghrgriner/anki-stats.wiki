@@ -46,3 +46,9 @@ con.close()
 print(df_col)
 # etc...
 ```
+
+The expected pain points when generating the tables and figures directly from the database are:
+- Deck configuration information is stored in a protocol buffer and will need to be deserialized (e.g., to get the FSRS parameters to calculate retrievability)
+- Even once the FSRS parameters are obtained, the algorithm needs to be obtained and implemented
+
+However, we expect a number of tables and figure ... (TBD, in progress)
