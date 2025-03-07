@@ -58,9 +58,9 @@ print(df_col)
 # etc...
 ```
 We intend to try to create working code over the next weekend or two using 
-this method. The companion export program mostly just passes through
-the variables it receives, so we suspect at least half of the tables and figures
-will work with little effort.
+this method. We made an effort when writing the companion export program
+to simply pass through each variable it receives from the Rust packend, so we
+suspect at least half of the tables and figures will work with little effort.
 
 The expected pain points when generating the tables and figures directly from the
 database are:
