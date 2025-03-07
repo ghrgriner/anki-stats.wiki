@@ -37,6 +37,7 @@ a large database may want to limit the records requested in the query.
 
 ```python
 import sqlite3
+import pandas as pd
 
 con = sqlite3.connect("file:/path/to/my/TEST/collection.anki2?mode=ro", uri=True)
 
