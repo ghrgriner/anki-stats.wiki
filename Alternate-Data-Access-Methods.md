@@ -11,7 +11,8 @@ the [Anki Manual](https://docs.ankiweb.net/stats.html#manual-analysis)
 and accessing the SQLite database directly.
 
 Note that Anki will lock the database when it uses it, so Anki
-must be closed before accessing the database externally. Similarly,
+[must be closed](https://forums.ankiweb.net/t/sqlite-busy-on-database-access/4295)
+before accessing the database externally. Similarly,
 if you access the database externally and open Anki when the 
 connection is open, you will get an error (or at least, we did
 while testing).
