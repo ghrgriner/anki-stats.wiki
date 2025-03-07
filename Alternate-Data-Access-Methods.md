@@ -1,0 +1,48 @@
+This page discusses alternate ways to extract the cards and review
+data needed to generate the statistical reports. We chose to modify 
+existing export programs to get the data, as that seemed the fastest
+route to a functional program. However, the run-time is relatively
+slow.
+
+The run-time could be improved by following the suggestion in
+the [Anki Manual](https://docs.ankiweb.net/stats.html#manual-analysis)
+and accessing the SQLite database directly.
+
+Note that Anki will lock the database when it uses it, so Anki
+must be closed before accessing the database externally. Similarly,
+if you access the database externally and open Anki when the 
+connection is open, you will get an error (or at least, we did
+while testing).
+
+The Anki documentation [warns against](https://addon-docs.ankiweb.net/the-anki-module.html)
+directly writing to the database. However, in our case, only 
+read access is required. We therefore strongly recommend opening
+a read-only connection when connecting to the database.
+
+Since we are already using `pandas` in our analysis program `stats.py`,
+it seems logical to use it when extracting the data as well. In the
+code below, using `uri=True` with `?mode=ro` appended to the file name
+will open the database read-only. The SQLite database file is
+named `collection.anki2` in a directory whose name is your Anki profile
+name (one database file per profile). Refer to the [Anki Manual](https://docs.ankiweb.net/files.html#file-locations)
+for the location of these profile directories.
+
+```python
+import sqlite3
+
+con = sqlite3.connect("file:/path/to/my/TEST/collection.anki2?mode=ro", uri=True)
+#Uncommenting this line should give an error.
+#con.execute("CREATE TABLE readonly(data)")
+df_col = pd.read_sql_query("select * from col", con)
+df_revlog = pd.read_sql_query("select * from revlog", con)
+df_cards = pd.read_sql_query("select * from cards", con)
+df_decks = pd.read_sql_query("select * from decks", con)
+df_config = pd.read_sql_query("select * from config", con)
+df_deck_config = pd.read_sql_query("select * from deck_config", con)
+# an automatic table created by SQLite that lists the DB objects
+df_master = pd.read_sql_query("select * from sqlite_master", con)
+con.close()
+
+print(df_col)
+# etc...
+```
