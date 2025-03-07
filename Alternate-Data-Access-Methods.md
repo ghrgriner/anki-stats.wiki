@@ -39,8 +39,10 @@ a large database may want to limit the records requested in the query.
 import sqlite3
 
 con = sqlite3.connect("file:/path/to/my/TEST/collection.anki2?mode=ro", uri=True)
+
 #Uncommenting this line should give an error.
 #con.execute("CREATE TABLE test_readonly (test_col)")
+
 df_col = pd.read_sql_query("select * from col", con)
 df_revlog = pd.read_sql_query("select * from revlog", con)
 df_cards = pd.read_sql_query("select * from cards", con)
