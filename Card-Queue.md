@@ -48,7 +48,7 @@ Each card belongs to one of the following eight queues:
   - It looks like nothing prevents a buried card from switching state to 
     the other buried status if this is requested, but we have not tested this.
 
-```
+```rust
 // code excerpt from Anki repository.
 pub enum CardQueue {
     New = 0,
