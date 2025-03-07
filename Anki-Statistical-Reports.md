@@ -33,7 +33,7 @@ the value of `type`.
 
 A card can be one of four learning types. The valid types are
 listed in the `enum` below:
-```
+```rust
 // code excerpt from Anki repository
 pub enum CardType {
     New = 0,
@@ -68,7 +68,7 @@ or buried cards. The `queue` variable is sometimes used in the standard
 statistical reports to exclude suspended or buried cards. Additional details
 are on the [Card Queue](./Card-Queue) page.
 
-```
+```rust
 // code excerpt from Anki repository.
 pub enum CardQueue {
     New = 0,
@@ -135,7 +135,7 @@ at the time of the review. However, cards with `CardType::New` will have
 are review types `Filtered`, `Manual`, and `Rescheduled` with the meanings
 described in the comments below.
 
-```
+```rust
 // code excerpt from Anki repository, our comments start with two '//'
 // while repository comments start with '///'
 pub enum RevlogReviewKind {
