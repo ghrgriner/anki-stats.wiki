@@ -1,6 +1,6 @@
 A card can be one of four learning types. The valid types are
 listed in the `enum` below:
-```
+```rust
 // code excerpt from Anki repository
 pub enum CardType {
     New = 0,
