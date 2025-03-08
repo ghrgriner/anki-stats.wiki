@@ -32,7 +32,7 @@ connection is open, you will get an error (or at least, we did
 while testing).
 
 The Anki documentation [warns against](https://addon-docs.ankiweb.net/the-anki-module.html)
-directly writing to the database. We therefore recommend opening
+directly writing to the database. We therefore open
 a read-only connection when connecting to the database. In the
 example code below, using `uri=True` with `?mode=ro` appended to
 the file name will open the database read-only.
@@ -46,8 +46,6 @@ Since we are already using `pandas` in the package,
 it seems logical to use it when extracting the data as well. The
 package extracts all the records from the tables it accesses
 with the expectation it will be easy to restrict to the necessary records using `pandas`.
-However, users who only want to analyze a fraction of the records in
-a large database may want to limit the records requested in the query.
 
 ```python
 import sqlite3
