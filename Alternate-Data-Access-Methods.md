@@ -74,9 +74,9 @@ print(df_col)
 
 ## Exporting a Text File
 
-On our test deck of about 32,000 cards (three quarters of which are
-suspended or buried) with about 110,000 reviews, the export alone
-took about 25 seconds with another 9 seconds spent waiting for
+On our test deck of about 32,000 cards (but only 7,000 of which
+are not new, suspended or buried) with about 110,000 reviews, the
+export alone took about 25 seconds with another 9 seconds spent waiting for
 the browser to select all the cards before the program was run.
 
 ## Access Using SQLite
