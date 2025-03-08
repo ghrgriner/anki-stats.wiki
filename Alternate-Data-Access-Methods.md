@@ -1,12 +1,11 @@
 # Accessing the SQLite Database Directly
 
 This page discusses the different ways to extract the cards and review
-data needed to generate the statistical reports. We chose to modify 
-existing export programs to get the data, as that seemed the fastest
-route to a functional program. However, the run-time is relatively
-slow.
+data needed to generate the statistical reports. The initial implementation
+of this package only supported input in text file format. However, the
+run-time of the export is relatively slow.
 
-The run-time could be improved by following the suggestion in
+The run-time can be improved by following the suggestion in
 the [Anki Manual](https://docs.ankiweb.net/stats.html#manual-analysis)
 and accessing the SQLite database directly.
 
@@ -24,29 +23,30 @@ note the warning in `parameters.py`.
 # database operations being performed.
 ```
 
-Note that Anki will lock the database when it uses it, so Anki
-[must be closed](https://forums.ankiweb.net/t/sqlite-busy-on-database-access/4295)
-before accessing the database externally. Similarly,
-if you access the database externally and open Anki when the 
-connection is open, you will get an error (or at least, we did
-while testing).
+Some additional comments are as follows: 
+- Anki will lock the database when it uses it, so Anki
+  [must be closed](https://forums.ankiweb.net/t/sqlite-busy-on-database-access/4295)
+  before accessing the database externally.
+- Similarly, if the database is accessed externally and Anki is opened when the 
+  connection is open, Anki will give an error (or at least, it did for us
+  while testing).
+- The Anki documentation [warns against](https://addon-docs.ankiweb.net/the-anki-module.html)
+  directly writing to the database. We therefore open a read-only connection when connecting
+  to the database. In the example code below, using `uri=True` with `?mode=ro` appended to
+  the file name will open the database read-only.
+- The SQLite database file is named `collection.anki2` in a directory
+  whose name is your Anki profile name (one database file per profile).
+  Refer to the [Anki Manual](https://docs.ankiweb.net/files.html#file-locations)
+  for the location of these profile directories.
+- Since `pandas` is already used in the package,
+  we have also used it for the data extraction.
+- The package extracts all the records from the tables it accesses
+  and performs any necessary additional exclusions in `anki_stats.py`.
+  There is a parameter `DECK_NAME` that can be set to restrict to cards whose
+  deck or original deck are a given name.
 
-The Anki documentation [warns against](https://addon-docs.ankiweb.net/the-anki-module.html)
-directly writing to the database. We therefore open
-a read-only connection when connecting to the database. In the
-example code below, using `uri=True` with `?mode=ro` appended to
-the file name will open the database read-only.
-
-The SQLite database file is named `collection.anki2` in a directory
-whose name is your Anki profile name (one database file per profile).
-Refer to the [Anki Manual](https://docs.ankiweb.net/files.html#file-locations)
-for the location of these profile directories.
-
-Since we are already using `pandas` in the package,
-it seems logical to use it when extracting the data as well. The
-package extracts all the records from the tables it accesses
-with the expectation it will be easy to restrict to the necessary records using `pandas`.
-
+Below is some simple example code that retrieves and prints some
+of the tables in an Anki collection.
 ```python
 import sqlite3
 import pandas as pd
