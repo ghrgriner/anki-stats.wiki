@@ -85,7 +85,8 @@ the browser to select all the cards before the program was run.
 The `anki_stats.py` program took 1-2 seconds to run the extraction and creation
 of the analysis data sets, with another second to generate and
 print the tables. The same time was required when the exported text
-file was used as input to `anki_stats.py`.
+file was used as input to `anki_stats.py`. However, as noted below, the code
+to calculate FSRS retrievability is not yet implemented.
 
 # Limitations
 
