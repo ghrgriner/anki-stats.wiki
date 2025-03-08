@@ -70,6 +70,19 @@ print(df_col)
 # etc...
 ```
 
+# Performance
+
+## Exporting a Text File
+
+On our test deck of about 32,000 cards (three quarters of which are
+suspended or buried) with about 110,000 reviews, the export alone
+took about 25 seconds with another 9 seconds spent waiting for
+the browser to select all the cards before the program was run.
+
+## Access Using SQLite
+
+The program took 2-3 seconds to run on the same deck as above.
+
 # Limitations
 
 The 'Future Due' and 'Retrievability' outputs are not yet available
