@@ -81,7 +81,9 @@ the browser to select all the cards before the program was run.
 
 ## Access Using SQLite
 
-The program took 2-3 seconds to run on the same deck as above.
+The program took 1-2 seconds to run the extraction and creation
+of the analysis data sets, with another second to generate and
+print the tables.
 
 # Limitations
 
