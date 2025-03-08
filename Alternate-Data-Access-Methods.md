@@ -90,10 +90,12 @@ to calculate FSRS retrievability is not yet implemented.
 
 # Limitations
 
-The 'Future Due' and 'Retrievability' outputs are not yet available
-when `INPUT_MODE = INPUT_MODE_SQLITE`.
+- The 'Retrievability' outputs are not yet available when
+  `INPUT_MODE = INPUT_MODE_SQLITE`. This will require:
+  - Deck configuration information is stored in a protocol buffer and will need to 
+    be deserialized (e.g., to get the FSRS parameters to calculate retrievability)
+  - Even once the FSRS parameters are obtained, the algorithm needs to be obtained
+    and implemented.
+- The 'Future Due' report is implemented, but the code is only tested for
+  scheduler V2 with a rollover hour in the database.
 
-- Deck configuration information is stored in a protocol buffer and will need to 
-be deserialized (e.g., to get the FSRS parameters to calculate retrievability)
-- Even once the FSRS parameters are obtained, the algorithm needs to be obtained
-and implemented.
