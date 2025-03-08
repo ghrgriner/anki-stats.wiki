@@ -82,9 +82,10 @@ the browser to select all the cards before the program was run.
 
 ## Access Using SQLite
 
-The program took 1-2 seconds to run the extraction and creation
+The `anki_stats.py` program took 1-2 seconds to run the extraction and creation
 of the analysis data sets, with another second to generate and
-print the tables.
+print the tables. The same time was required when the exported text
+file was used as input to `anki_stats.py`.
 
 # Limitations
 
