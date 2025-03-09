@@ -99,3 +99,55 @@ to calculate FSRS retrievability is not yet implemented.
 - The 'Future Due' report is implemented, but the code is only tested for
   scheduler V2 with a rollover hour in the database.
 
+# Extracting FSRS Parameters
+
+FSRS parameters are stored as a protocol buffer in `deck_config.config`. To extract,
+the following steps were followed:
+
+1. Download a compiler that can compile the `proto3` language. On Linux we used
+   `protoc`, which is the same one used during the Anki build.
+
+2. Make a subdirectory called `proto` and copy `deck_config.proto` and any of its
+   dependencies (`collection.proto`, `decks.proto`, `generic.proto`, `sync.proto`) to
+   this directory.
+
+3. Modify each file to remove `anki` from the package names and import statements.
+```proto3
+...
+//package anki.deck_config;
+package deck_config;
+
+//import "anki/generic.proto";
+import "generic.proto";
+//import "anki/collection.proto";
+import "collection.proto";
+//import "anki/decks.proto";
+import "decks.proto";
+...
+```
+See [here](https://github.com/protocolbuffers/protobuf/issues/1491) for the
+reason we manually changed these files. Without this step, we would get an error 
+when importing the generated `deck_config_pb2.py` in our Python program, we would
+get an error.
+
+4. Compile the files by running within the `proto` directory:
+
+`> protoc  --python_out=. -I. *.proto`
+
+5. Copy the generated `*_pb2.py` files to the package directory.
+
+6. Extract the data by instantiating a class from the generated metaclass:
+```python
+import deck_config_pb2 
+
+...
+
+def pb2_test():
+    dc_df = db.read_sql_query("select * from deck_config")
+    bstr = dc_df.loc[dc_df.name == 'MyDeck', 'config'].values[0]
+    print(bstr)
+    deck_config = deck_config_pb2.DeckConfig.Config()
+    deck_config.ParseFromString(bstr)
+    print(deck_config)
+    print(deck_config.fsrs_params_5)
+```
