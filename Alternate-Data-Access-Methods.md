@@ -102,8 +102,8 @@ to calculate FSRS retrievability is not yet implemented.
 # Extracting FSRS Parameters
 
 FSRS parameters are stored with other deck configuration parameters as a serialized
-byte string (protocol buffer) in `deck_config.config`. To extract, the following
-steps were followed:
+byte string (protocol buffer) in `deck_config.config`. The FSRS parameters can be
+extracted using the following steps:
 
 1. Download a compiler that can compile the `proto3` language. On Linux we used
    `protoc`, which is the same one used during the Anki build.
