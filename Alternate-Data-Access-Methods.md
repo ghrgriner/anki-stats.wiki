@@ -101,8 +101,9 @@ to calculate FSRS retrievability is not yet implemented.
 
 # Extracting FSRS Parameters
 
-FSRS parameters are stored as a protocol buffer in `deck_config.config`. To extract,
-the following steps were followed:
+FSRS parameters are stored with other deck configuration parameters as a serialized
+byte string (protocol buffer) in `deck_config.config`. To extract, the following
+steps were followed:
 
 1. Download a compiler that can compile the `proto3` language. On Linux we used
    `protoc`, which is the same one used during the Anki build.
@@ -134,7 +135,8 @@ get an error.
 
 `> protoc  --python_out=. -I. *.proto`
 
-5. Copy the generated `*_pb2.py` files to the package directory.
+5. Copy the `*_pb2.py` files to the package directory. These files were
+generated in the same directory as the `.proto` files.
 
 6. Extract the data by instantiating a class from the generated metaclass:
 ```python
