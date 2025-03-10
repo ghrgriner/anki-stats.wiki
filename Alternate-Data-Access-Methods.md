@@ -85,20 +85,26 @@ the browser to select all the cards before the program was run.
 The `anki_stats.py` program took 1-2 seconds to run the extraction and creation
 of the analysis data sets, with another second to generate and
 print the tables. The same time was required when the exported text
-file was used as input to `anki_stats.py`. However, as noted below, the code
-to calculate FSRS retrievability is not yet implemented.
+file was used as input to `anki_stats.py`.
 
 # Limitations
 
-- The 'Retrievability' outputs are not yet available when `INPUT_MODE = INPUT_MODE_SQLITE`.
-- The 'Future Due' report is implemented, but the code is only tested for
-  scheduler V2 with a rollover hour in the database.
+There is legacy code in Anki for three different cases when scheduling.
+- No collection creation local timezone offset stored in the database (V1 scheduler)
+- Creation local timezone offset stored, but no rollover hour (V2 scheduler - legacy)
+- Creation local timezone offset stored and rollover hour stored (V2 scheduler - new)
+
+We have included code to handle all three cases, but have only tested the last case.
+
+- For limitations of the retrievability output, see the [Limitations](https://github.com/ghrgriner/anki-stats/README#Limitations)
+  section of the repository README.
 
 # Extracting FSRS Parameters
 
 We initially thought the stored FSRS parameters would be necessary for calculating FSRS
 retrievability, but this is not the case. Retrievability is a relatively simple
-function of stability and the days elapsed since the last review.
+function of stability and the days elapsed since the last review. However, we include
+here for reference how to extract the FSRS parameters from the database.
 
 FSRS parameters are stored with other deck configuration parameters as a serialized
 byte string (protocol buffer) in `deck_config.config`. The FSRS parameters can be
