@@ -96,8 +96,9 @@ There is legacy code in Anki for three different cases when scheduling.
 
 We have included code to handle all three cases, but have only tested the last case.
 
-- For limitations of the retrievability output, see the [Limitations](https://github.com/ghrgriner/anki-stats/README#Limitations)
-  section of the repository README.
+- For limitations of the retrievability output, see the Limitations section of the
+  [README](https://github.com/ghrgriner/anki-stats)
+  of the repository.
 
 # Extracting FSRS Parameters
 
