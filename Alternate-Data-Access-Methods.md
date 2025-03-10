@@ -144,7 +144,7 @@ get an error.
 5. Copy the `*_pb2.py` files to the package directory. These files were
 generated in the same directory as the `.proto` files.
 
-6. Install the `google3` and `protobuf` packages to your Python virtual
+6. Install the `google3` and `protobuf` packages in the Python (virtual)
 environment.
 
 7. Extract the data by instantiating a class from the generated metaclass:
