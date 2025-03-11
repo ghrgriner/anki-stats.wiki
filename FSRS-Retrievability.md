@@ -4,7 +4,7 @@ differences.
 
 * **In the Anki statistics window**: For cards not meeting (`CardQueue::DayLearn` or `CardQueue::Review` or (`CardType::Review` and card is buried or suspended)), the days elapsed is set to zero and 
 retrievability is therefore 100%. We think it is likely this is an unintended bug as it occurs
-by calling the same function as the second bullet but with the start of the next day set to 0
+by calling the same function as the second bullet but with the start of the next day set to zero
 (i.e., January 1, 1970).
   - Nevertheless, this calculation is replicated in this package when the `INPUT_MODE` parameter
   is set to `INPUT_MODE_SQLITE`.
@@ -31,6 +31,6 @@ by calling the same function as the second bullet but with the start of the next
   - The same reviews are omitted when calculating the memory state of a card. When optimizing the FSRS 
     parameters, the `RevlogReviewKind::Filtered` are excluded only when `ease_factor == 0`. Note that
     `ease_factor` is zero until a card exits the learning phase. Filtered reviews where scheduling is
-    disabled for the deck have `ease_factor` set to 0 for the review. Therefore, when optimizing the
+    disabled for the deck have `ease_factor` set to zero for the review. Therefore, when optimizing the
     FSRS parameters, reviews are excluded if scheduling was disabled for the review or if the card was
     still in the learning phase.
