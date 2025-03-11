@@ -26,8 +26,8 @@ by calling the same function as the second bullet but with the start of the next
   different from the third to avoid the performance penalty of accessing the `revlog` table for thousands
   of cards.
   - This retrievability is available from the [companion exporter add-on](https://github.com/ghrgriner/anki-stats-exporter) in the 
-    `csd_fsrs_retrievability` variable. The exporter does this by calling `col.card_stats()`, which
-    is why the variable name starts with `cs`.
+    `csd_fsrs_retrievability` variable. (The exporter does this by calling `mw.col.card_stats_data(card.id)`, which
+    is why the variable name starts with `csd_`.)
   - The same reviews are omitted when calculating the memory state of a card. When optimizing the FSRS 
     parameters, the `RevlogReviewKind::Filtered` are excluded only when `ease_factor == 0`. Note that
     `ease_factor` is zero until a card exits the learning phase. Filtered reviews where scheduling is
