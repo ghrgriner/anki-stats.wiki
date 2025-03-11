@@ -19,13 +19,15 @@ by calling the same function as the second bullet but with the start of the next
     nearest percent (between `0%` and `100%`).
 
 - **In the Anki browser by right-clicking a card in the browser and selecting 'Info'**: Here the time
-  since last review is obtained by finding the last review where: `ease` is between 1 and 4 (i.e., the button was pressed) and
-  (not `ReviewKind::Filtered`) and `factor != 0`. The difference between this and the start of the next
+  since last review is obtained by finding the last review where: `button_chosen` is between 1 and 4 and
+  (not `RevlogReviewKind::Filtered`) and `ease_factor != 0`. The difference between this and the start of the next
   day (today or tomorrow at the rollover hour) is then calculated as in the previous bullet. The first
   two bullets are [intentionally](https://forums.ankiweb.net/t/bug-retrievability-in-browser-doesnt-match-retrievability-in-stats-histogram/56547/3)
   different from the third to avoid the performance penalty of accessing the `revlog` table for thousands
-  of cards. This calls the python function `col.card_stats()`.
+  of cards.
   - This retrievability is available from the [companion exporter add-on](https://github.com/ghrgriner/anki-stats-exporter) in the 
-    `csd_fsrs_retrievability` variable.
+    `csd_fsrs_retrievability` variable. The exporter does this by calling `col.card_stats()`, which
+    is why the variable name starts with `cs`.
   - The same reviews are omitted when calculating the memory state of a card. When optimizing the FSRS 
-    parameters, the `ReviewKind::Filtered` are excluded only when `factor == 0`.
+    parameters, the `RevlogReviewKind::Filtered` are excluded only when `ease_factor == 0`. Note that
+    `ease_factor` is zero until a card exits the learning phase.
