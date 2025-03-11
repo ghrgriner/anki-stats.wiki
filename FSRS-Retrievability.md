@@ -27,5 +27,5 @@ by calling the same function as the second bullet but with the start of the next
   of cards. This calls the python function `col.card_stats()`.
   - This retrievability is available from the [companion exporter add-on](https://github.com/ghrgriner/anki-stats-exporter) in the 
     `csd_fsrs_retrievability` variable.
-  - The same reviews are omitted when calculating the memory state of a card. (TBD: are the same reviews omitted when optimizing
-    the FSRS parameters?)
+  - The same reviews are omitted when calculating the memory state of a card. When optimizing the FSRS 
+    parameters, the `ReviewKind::Filtered` are excluded only when `factor == 0`.
