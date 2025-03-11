@@ -34,3 +34,9 @@ by calling the same function as the second bullet but with the start of the next
     disabled for the deck have `ease_factor` set to zero for the review. In addition, when optimizing the
     FSRS parameters, reviews are excluded if scheduling was disabled for the review or if the card was
     still in the learning phase.
+
+# Interpretation
+
+Note the impact of the second and third bullet above on the interpretation of FSRS retrievability.
+It's what the predicted probability of recalling the card would be on a given date, ignoring any
+early reviews that have been done since the last non-early review.
