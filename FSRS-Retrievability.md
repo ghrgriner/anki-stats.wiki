@@ -22,7 +22,7 @@ by calling the same function as the second bullet but with the start of the next
   since last review is obtained by finding the last review where: `ease` is between 1 and 4 and
   (not `ReviewKind::Filtered`) and `factor != 0`. The difference between this and the start of the next
   day (today or tomorrow at the rollover hour) is then calculated as in the previous bullet. The first
-  two cases are [intentionally](https://forums.ankiweb.net/t/bug-retrievability-in-browser-doesnt-match-retrievability-in-stats-histogram/56547/3)
+  two bullets are [intentionally](https://forums.ankiweb.net/t/bug-retrievability-in-browser-doesnt-match-retrievability-in-stats-histogram/56547/3)
   different from the third to avoid the performance penalty of accessing the `revlog` table for thousands
   of cards. This calls the python function `col.card_stats()`.
   - This retrievability is available from the [companion exporter add-on](https://github.com/ghrgriner/anki-stats-exporter) in the 
