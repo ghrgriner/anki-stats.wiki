@@ -29,10 +29,11 @@ by calling the same function as the second bullet but with the start of the next
   - This retrievability is available from the [companion exporter add-on](https://github.com/ghrgriner/anki-stats-exporter) in the 
     `csd_fsrs_retrievability` variable. (The exporter does this by calling `mw.col.card_stats_data(card.id)`, which
     is why the variable name starts with `csd_`.)
-  - The same reviews are omitted when calculating the memory state of a card. When optimizing the FSRS 
+  - The same reviews are omitted when calculating the memory state of a card.
+  - When optimizing the FSRS 
     parameters, the `RevlogReviewKind::Filtered` are excluded only when `ease_factor == 0`. Note that
-    `ease_factor` is zero until a card exits the learning phase. Filtered reviews where scheduling is
-    disabled for the deck have `ease_factor` set to zero for the review. In addition, when optimizing the
+    `ease_factor` is zero until a card exits the learning phase. In addition, filtered reviews where scheduling is
+    disabled for the deck have `ease_factor` set to zero for the review. Therefore, when optimizing the
     FSRS parameters, reviews are excluded if scheduling was disabled for the review or if the card was
     still in the learning phase.
 
