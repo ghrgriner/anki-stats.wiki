@@ -1,6 +1,7 @@
 This page discusses the various ways FSRS retrievability is presented or made available in Anki.
 As noted below, the values calculated differ in three cases. We mention on this page only the
-differences.
+differences in the calculations. We then indicate how each value can be obtained using this
+package or the companion exporter.
 
 * **In the Anki statistics window**: For cards not meeting (`CardQueue::DayLearn` or `CardQueue::Review` or (`CardType::Review` and card is buried or suspended)), the days elapsed is set to zero and 
 retrievability is therefore 100%. We think it is likely this is an unintended bug as it occurs
