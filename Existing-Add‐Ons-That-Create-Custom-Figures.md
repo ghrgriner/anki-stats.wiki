@@ -1,4 +1,4 @@
-We have also not previously discussed the fact that there are
+We have not elsewhere discussed the fact that there are
 actually *two* statistics windows available in Anki: (1) the 
 (new) window accessible by pushing the `Stats` button, and
 (2) the legacy window accessible by pushing `SHIFT + Stats`.
