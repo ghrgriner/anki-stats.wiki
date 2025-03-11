@@ -50,7 +50,8 @@ Some additional comments are as follows:
   if other filtering is desired.
 
 Below is some simple example code that retrieves and prints some
-of the tables in an Anki collection.
+of the tables in an Anki collection. Again, running this on a copy of the
+collection is recommended.
 ```python
 import sqlite3
 import pandas as pd
