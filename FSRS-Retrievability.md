@@ -38,5 +38,5 @@ by calling the same function as the second bullet but with the start of the next
 # Interpretation
 
 Note the impact of the second and third bullet above on the interpretation of FSRS retrievability.
-It's what the predicted probability of recalling the card would be on a given date, ignoring any
+It's what the predicted probability of recalling the card would be at a given time, ignoring any
 early reviews that have been done since the last non-early review.
