@@ -44,10 +44,10 @@ Some additional comments are as follows:
 - Since `pandas` is already used in the package,
   we have also used it for the data extraction.
 - The package extracts all the records from the tables it accesses
-  and performs any necessary additional exclusions in `anki_stats.py`.
+  and then performs any necessary additional exclusions once extracted.
   There is a parameter `DECK_NAME` that can be set to restrict to cards whose
-  deck or original deck are a given name. Users will have to update `anki_stats.py`
-  if other filtering is desired.
+  deck or original deck are a given name or are in subdecks of such a deck.
+  Users will have to update the code if other filtering is desired.
 
 Below is some simple example code that retrieves and prints some
 of the tables in an Anki collection. Again, running this on a copy of the
