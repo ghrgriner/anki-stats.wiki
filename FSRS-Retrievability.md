@@ -30,4 +30,7 @@ by calling the same function as the second bullet but with the start of the next
     is why the variable name starts with `cs`.
   - The same reviews are omitted when calculating the memory state of a card. When optimizing the FSRS 
     parameters, the `RevlogReviewKind::Filtered` are excluded only when `ease_factor == 0`. Note that
-    `ease_factor` is zero until a card exits the learning phase.
+    `ease_factor` is zero until a card exits the learning phase. Filtered reviews where scheduling is
+    disabled for the deck have `ease_factor` set to 0 for the review. Therefore, when optimizing the
+    FSRS parameters, reviews are excluded if scheduling was disabled for the review or if the card was
+    still in the learning phase.
