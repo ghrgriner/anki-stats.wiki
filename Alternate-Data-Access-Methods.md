@@ -7,7 +7,8 @@ run-time of the export is relatively slow.
 
 The run-time can be improved by following the suggestion in
 the [Anki Manual](https://docs.ankiweb.net/stats.html#manual-analysis)
-and accessing the SQLite database directly.
+and accessing the SQLite database directly. This also allows calculation
+of FSRS retrievability that matches the figure in the statistics window.
 
 These two options are available by setting `INPUT_MODE = INPUT_MODE_TEXT`
 or `INPUT_MODE = INPUT_MODE_SQLITE` in `parameters.py`. Please
