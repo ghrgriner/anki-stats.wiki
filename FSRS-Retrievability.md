@@ -19,7 +19,7 @@ by calling the same function as the second bullet but with the start of the next
     nearest percent (between `0%` and `100%`).
 
 - **In the Anki browser by right-clicking a card in the browser and selecting 'Info'**: Here the time
-  since last review is obtained by finding the last review where: `ease` is between 1 and 4 and
+  since last review is obtained by finding the last review where: `ease` is between 1 and 4 (i.e., the button was pressed) and
   (not `ReviewKind::Filtered`) and `factor != 0`. The difference between this and the start of the next
   day (today or tomorrow at the rollover hour) is then calculated as in the previous bullet. The first
   two bullets are [intentionally](https://forums.ankiweb.net/t/bug-retrievability-in-browser-doesnt-match-retrievability-in-stats-histogram/56547/3)
