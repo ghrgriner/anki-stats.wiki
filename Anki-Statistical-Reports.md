@@ -147,6 +147,8 @@ pub enum RevlogReviewKind {
     /// disabled.
     //  In particular, note that the above applies even if the card is in a
     //  Filtered deck.
+    //  If scheduling is disabled, then the `factor` field will be set to 0.
+    //  Otherwise, `factor` is set to a non-zero value.
     Filtered = 3,
     // By (1) selecting 'Set Due Date' for a card. This is the entry made
     // at the time the due date is set. Once the due date is reached and the
