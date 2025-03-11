@@ -20,7 +20,9 @@ note the warning in `parameters.py`.
 # but nevertheless, you should not attempt to write to the Anki database as
 # this can easily corrupt the collection. Therefore, only use INPUT_MODE_SQLITE
 # if you have reviewed the code in this package and are satisfied with the
-# database operations being performed.
+# database operations being performed. Alternatively, make a copy of your
+# `collection.anki2` for use with this package and specify the path to the
+# copy.
 ```
 
 Some additional comments are as follows: 
