@@ -4,11 +4,9 @@ differences in the calculations. We then indicate how each value can be obtained
 package or the companion exporter linked below.
 
 * **In the Anki statistics window**: For cards not meeting (`CardQueue::DayLearn` or `CardQueue::Review` or (`CardType::Review` and card is buried or suspended)), the days elapsed is set to zero and 
-retrievability is therefore 100%. We think it is likely this is an unintended bug as it occurs
-by calling the same function as the second bullet but with the start of the next day set to zero
-(i.e., January 1, 1970).
-  - Nevertheless, this calculation is replicated in this package when the `INPUT_MODE` parameter
-  is set to `INPUT_MODE_SQLITE`.
+retrievability is therefore 100%. This was an unintended bug and [will be fixed](https://github.com/ankitects/anki/pull/3857) in versions after v25.02.
+  - The incorrect calculation is replicated in this package when the `INPUT_MODE` parameter
+  is set to `INPUT_MODE_SQLITE`. It will be updated when the next Anki version is released.
 
 - **In the Anki browser**: For the cards mentioned in the previous bullet, the difference in seconds is
   calculated based between the start of the next day (today or tomorrow at the rollover hour)
