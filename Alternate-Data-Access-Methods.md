@@ -118,8 +118,11 @@ extracted using the following steps:
 1. Download a compiler that can compile the `proto3` language. On Linux we used
    `protoc`, which is the same one used during the Anki build.
 
-2. Make a subdirectory called `proto` and copy `deck_config.proto` and any of its
-   dependencies (`collection.proto`, `decks.proto`, `generic.proto`, `sync.proto`) to
+2. Make a subdirectory called `proto` and copy [deck_config.proto](https://github.com/ankitects/anki/blob/main/proto/anki/deck_config.proto)
+   and any of its dependencies ([collection.proto](https://github.com/ankitects/anki/blob/main/proto/anki/collection.proto), 
+   [decks.proto](https://github.com/ankitects/anki/blob/main/proto/anki/decks.proto), 
+   [generic.proto](https://github.com/ankitects/anki/blob/main/proto/anki/generic.proto), 
+   [sync.proto](https://github.com/ankitects/anki/blob/main/proto/anki/sync.proto)) to
    this directory.
 
 3. Modify each file to remove `anki` from the package names and import statements.
