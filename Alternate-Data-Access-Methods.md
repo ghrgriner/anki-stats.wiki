@@ -38,7 +38,7 @@ Some additional comments are as follows:
   to the database. In the example code below, using `uri=True` with `?mode=ro` appended to
   the file name will open the database read-only.
 - The SQLite database file is named `collection.anki2` in a directory
-  whose name is your Anki profile name (one database file per profile).
+  whose name is the user's Anki profile name (one database file per profile).
   Refer to the [Anki Manual](https://docs.ankiweb.net/files.html#file-locations)
   for the location of these profile directories.
 - Since `pandas` is already used in the package,
