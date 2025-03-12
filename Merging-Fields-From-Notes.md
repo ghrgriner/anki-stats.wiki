@@ -1,4 +1,4 @@
-There is example code in [custom_output.py](https://github.com/ghrgriner/anki-stats/blob/custom_output.py) for merging to exported notes data.
+There is example code in [custom_output.py](https://github.com/ghrgriner/anki-stats/blob/main/custom_output.py) for merging to exported notes data.
 
 Here we assume the notes file is exported from the [companion exporter add-on](https://github.com/ghrgriner/anki-stats-exporter).
 
