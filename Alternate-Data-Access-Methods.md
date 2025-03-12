@@ -140,9 +140,8 @@ import "decks.proto";
 ...
 ```
 See [here](https://github.com/protocolbuffers/protobuf/issues/1491) for the
-reason we manually changed these files. Without this step, we would get an error 
-when importing the generated `deck_config_pb2.py` in our Python program, we would
-get an error.
+reason we manually changed these files. This is one way to avoid an error 
+when importing the generated `deck_config_pb2.py` in our Python program.
 
 4. Compile the files by running within the `proto` directory:
 
