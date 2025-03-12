@@ -1,0 +1,24 @@
+There is example code in `custom_output.py` for merging to the notes data.
+
+Here we assume the notes file is exported from the [companion exporter add-on](https://github.com/ghrgriner/anki-stats-exporter).
+
+In this example, our notes file has a field `n_exprs` that we want to merge to the cards dataset.
+(For example, we could be studying a foreign language and have put multiple expressions using a
+word on the back side of a vocabulary card. In this case, we migt be interested in seeing how
+card difficulty varies by `n_expr`.)
+
+```
+    # Here, we show how to merge notes that are exported by the companion
+    # exporter. We have renamed the output notes file (default name is:
+    # [NoteType]___[NoteTypeId].csv) to notes.csv. 'nid' will always be
+    # present, as this is from the Anki database. The field `n_exprs` is
+    # the field in our notes that we want to merge. Multiple merges may
+    # be required if the cards data frame contains more than one type of
+    # note.
+
+    #df_notes = pd.read_csv('input/notes.csv', sep='\t', quotechar='"',
+    #                 index_col=False)
+    #df_cards = df_cards.merge(df_notes[['nid','n_exprs']], how='left',
+    #              left_on='c_nid', right_on='nid')
+    #freq(df_cards, 'n_exprs', title='Number of expressions', dropna=False)
+```
