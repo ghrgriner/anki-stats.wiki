@@ -22,5 +22,5 @@ provided on separate pages. These pages contain information that
 is more detailed and accurate than the database documentation that
 is often linked to. However, understanding of these structures at 
 this level of detail is not necessary for the purpose of replicating
-the statistical reports. Finally, a list of clarifications / corrections
-to the linked database documentation is [here](Corrections-to-Linked-Database-Documentation).
+the statistical reports. Lastly, a few pages on other specialized topics
+have been created. These are listed in the sidebar.
