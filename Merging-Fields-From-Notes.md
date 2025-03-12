@@ -23,3 +23,11 @@ frequency distribution after merging to the cards data frame.
                   left_on='c_nid', right_on='nid')
     freq(df_cards, 'n_exprs', title='Number of expressions', dropna=False)
 ```
+
+We haven't provided code for merging note information when `INPUT_MODE = INPUT_MODE_SQLITE`.
+In this case, the user will have to get the notes information from the
+`notes` table and the field names from the notes from the
+`notetypes` table. The user can then compile the `notes.proto` and
+`notetypes.proto` and include the generated pb2 file in their Python 
+program. Classes can then be instantiated to access the data.
+See the [instructions for extracting FSRS parameters](https://github.com/ghrgriner/anki-stats/wiki/Alternate-Data-Access-Methods#extracting-fsrs-parameters) for details.
