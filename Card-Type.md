@@ -1,6 +1,6 @@
 This page is about the term 'card type' when it refers to 
 the learning state of a card. It has no relation to
-'Card Type' define in the `Manage Note Types > Cards` window of Anki.
+'Card Type' defined in the `Manage Note Types > Cards` window of Anki.
 The latter defines for a given note how many cards are generated
 and the templates that will be used on the front and back of the
 card.
